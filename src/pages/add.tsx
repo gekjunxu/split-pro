@@ -395,7 +395,7 @@ const AddPage: NextPageWithUser<{
 
   useEffect(() => {
     if (!router.isReady || parsedExpenseId || !draftScopeKey) {
-      return;
+      return () => {};
     }
 
     return useAddExpenseStore.subscribe((state) => {

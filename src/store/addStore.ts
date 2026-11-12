@@ -415,7 +415,6 @@ export function calculateParticipantSplit(
         }
       }
     }
-
   }
 
   return { ...state, participants: updatedParticipants, canSplitScreenClosed };
@@ -598,7 +597,7 @@ export const loadAddExpenseDraft = (scopeKey: string): AddExpenseDraft | null =>
       return null;
     }
 
-    let originalCurrency: CurrencyCode | undefined;
+    let originalCurrency: CurrencyCode | undefined = undefined;
     if ('string' === typeof record.originalCurrency && '' !== record.originalCurrency) {
       if (!isCurrencyCode(record.originalCurrency)) {
         return null;

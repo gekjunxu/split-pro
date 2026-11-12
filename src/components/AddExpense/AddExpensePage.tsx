@@ -113,16 +113,10 @@ export const AddOrEditExpensePage: React.FC<{
       return currentUser.currency;
     }
     return currency;
-  }, [
-    currency,
-    currentUser?.currency,
-    currentUser?.defaultCurrency,
-    group?.defaultCurrency,
-    selectedPaymentSource?.settlementCurrency,
-  ]);
+  }, [currency, currentUser, group, selectedPaymentSource]);
 
   const isOverseasActive = Boolean(originalCurrency && originalCurrency !== currency);
-  const previousCurrencyRef = React.useRef<CurrencyCode | null>(null);
+  const [previousCurrency, setPreviousCurrency] = React.useState<CurrencyCode | null>(null);
   const router = useRouter();
 
   const onStartOverseas = useCallback(
@@ -220,7 +214,7 @@ export const AddOrEditExpensePage: React.FC<{
         return;
       }
 
-      previousCurrencyRef.current = currency;
+      setPreviousCurrency(currency);
       setCurrency(newCurrency);
       clearOriginalExpense();
     },
@@ -239,6 +233,7 @@ export const AddOrEditExpensePage: React.FC<{
       setAmountStr,
       setCurrency,
       setOriginalExpense,
+      setPreviousCurrency,
     ],
   );
 
@@ -336,7 +331,7 @@ export const AddOrEditExpensePage: React.FC<{
       if (bigIntValue !== undefined) {
         setAmount(bigIntValue);
       }
-      previousCurrencyRef.current = null;
+      setPreviousCurrency(null);
       clearOriginalExpense();
     },
     [
@@ -352,6 +347,7 @@ export const AddOrEditExpensePage: React.FC<{
       setAmount,
       setAmountStr,
       setOriginalExpense,
+      setPreviousCurrency,
     ],
   );
 
@@ -636,7 +632,7 @@ export const AddOrEditExpensePage: React.FC<{
 
   const onConvertAmount: React.ComponentProps<typeof CurrencyConversion>['onSubmit'] = useCallback(
     ({ amount: absAmount, rate }) => {
-      if (!previousCurrencyRef.current) {
+      if (!previousCurrency) {
         return;
       }
 
@@ -645,15 +641,22 @@ export const AddOrEditExpensePage: React.FC<{
         currencyConversion({
           amount: absAmount,
           rate,
-          from: previousCurrencyRef.current,
+          from: previousCurrency,
           to: currency,
         });
       setAmount(targetAmount);
       setAmountStr(getCurrencyHelpersCached(currency).toUIString(targetAmount, false, true));
-      previousCurrencyRef.current = null;
+      setPreviousCurrency(null);
       clearOriginalExpense();
     },
-    [clearOriginalExpense, setAmount, setAmountStr, currency, getCurrencyHelpersCached],
+    [
+      clearOriginalExpense,
+      currency,
+      getCurrencyHelpersCached,
+      previousCurrency,
+      setAmount,
+      setAmountStr,
+    ],
   );
 
   const onCardPick = useCallback(
@@ -725,13 +728,7 @@ export const AddOrEditExpensePage: React.FC<{
   );
 
   const currencyConversionComponent = React.useMemo(() => {
-    if (
-      isOverseasActive ||
-      currency === previousCurrencyRef.current ||
-      null === previousCurrencyRef.current ||
-      !amount ||
-      0n === amount
-    ) {
+    if (isOverseasActive || currency === previousCurrency || !previousCurrency || 0n === amount) {
       return null;
     }
 
@@ -739,7 +736,7 @@ export const AddOrEditExpensePage: React.FC<{
       <CurrencyConversion
         onSubmit={onConvertAmount}
         amount={amount}
-        currency={previousCurrencyRef.current}
+        currency={previousCurrency}
         editingTargetCurrency={currency}
       >
         <Button size="icon" variant="secondary" className="size-8">
@@ -747,7 +744,7 @@ export const AddOrEditExpensePage: React.FC<{
         </Button>
       </CurrencyConversion>
     );
-  }, [amount, currency, isOverseasActive, onConvertAmount]);
+  }, [amount, currency, isOverseasActive, onConvertAmount, previousCurrency]);
 
   const onBackButtonPress = useCallback(() => {
     clearAddExpenseDraft();

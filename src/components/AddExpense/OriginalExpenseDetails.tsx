@@ -1,7 +1,7 @@
 'use client';
 
 import { ArrowLeftRight, Globe } from 'lucide-react';
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 
 import { useTranslationWithUtils } from '~/hooks/useTranslationWithUtils';
 import { type CurrencyCode } from '~/lib/currency';
@@ -96,8 +96,8 @@ export const OriginalExpenseDetails: React.FC<{
     return '';
   });
 
-  const prevCardIdRef = useRef<number | null | undefined>(cardId);
-  const prevIsForeignRef = useRef<boolean>(isForeignCurrency);
+  const [prevCardId, setPrevCardId] = useState<number | null | undefined>(cardId);
+  const [prevIsForeign, setPrevIsForeign] = useState<boolean>(isForeignCurrency);
 
   const rateQuery = api.expense.getCurrencyRate.useQuery(
     {
@@ -158,17 +158,17 @@ export const OriginalExpenseDetails: React.FC<{
     ],
   );
 
-  useEffect(() => {
-    const cardChanged = prevCardIdRef.current !== cardId;
-    const becameForeign = !prevIsForeignRef.current && isForeignCurrency;
-    prevCardIdRef.current = cardId;
-    prevIsForeignRef.current = isForeignCurrency;
-
-    if (!cardChanged && !becameForeign) {
-      return;
-    }
+  // Adjust local rate state during render when the selected card or foreign status changes.
+  // The rate itself is applied by the manual-rate effect below instead.
+  // This is because onApplyRate updates parent state and cannot run during render.
+  if (prevCardId !== cardId || prevIsForeign !== isForeignCurrency) {
+    const cardChanged = prevCardId !== cardId;
+    const becameForeign = !prevIsForeign && isForeignCurrency;
+    setPrevCardId(cardId);
+    setPrevIsForeign(isForeignCurrency);
 
     if (
+      (cardChanged || becameForeign) &&
       'CASH' === selectedPaymentSource?.type &&
       selectedPaymentSource.defaultRate &&
       0 < selectedPaymentSource.defaultRate
@@ -176,15 +176,8 @@ export const OriginalExpenseDetails: React.FC<{
       setRateMode('manual');
       setRateDirection('paidPerSettlement');
       setLocalRateInput(formatDisplayRate(selectedPaymentSource.defaultRate));
-      applyComputedRate(1 / selectedPaymentSource.defaultRate);
     }
-  }, [
-    applyComputedRate,
-    cardId,
-    isForeignCurrency,
-    selectedPaymentSource?.defaultRate,
-    selectedPaymentSource?.type,
-  ]);
+  }
 
   useEffect(() => {
     if (!isForeignCurrency || 'auto' !== rateMode || !rateQuery.data?.rate) {
@@ -231,13 +224,7 @@ export const OriginalExpenseDetails: React.FC<{
         }
       }
     },
-    [
-      applyComputedRate,
-      conversionRate,
-      rateDirection,
-      selectedPaymentSource?.defaultRate,
-      selectedPaymentSource?.type,
-    ],
+    [applyComputedRate, conversionRate, rateDirection, selectedPaymentSource],
   );
 
   const onToggleRateDirection = useCallback(() => {
