@@ -65,17 +65,11 @@ const CurrencyPickerInner = ({
       ...preferredCurrencyObjects,
       ...recentOnlyObjects,
       ...baseItems.filter(
-        (currency) =>
-          !isCurrencyCode(currency.code) || !prioritizedCodes.includes(currency.code),
+        (currency) => !isCurrencyCode(currency.code) || !prioritizedCodes.includes(currency.code),
       ),
     ];
     return uniqueItems;
-  }, [
-    preferredCurrencies,
-    preferredCurrencyObjects,
-    recentCurrencyObjects,
-    recentCurrencies,
-  ]);
+  }, [preferredCurrencies, preferredCurrencyObjects, recentCurrencyObjects, recentCurrencies]);
 
   const renderedItems = useMemo(
     () =>
