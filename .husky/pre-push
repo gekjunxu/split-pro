@@ -7,6 +7,46 @@ ZERO_SHA=0000000000000000000000000000000000000000
 SPEC=src/server/api/openapi.generated.json
 HEAD_SHA=$(git rev-parse HEAD)
 
+run_pnpm() {
+  if command -v pnpm >/dev/null 2>&1; then
+    pnpm "$@"
+    return $?
+  fi
+
+  if command -v pnpm.cmd >/dev/null 2>&1; then
+    pnpm.cmd "$@"
+    return $?
+  fi
+
+  # Git for Windows may not inherit the pnpm.cmd directory in its POSIX PATH.
+  if command -v where.exe >/dev/null 2>&1; then
+    pnpm_path=$(where.exe pnpm.cmd 2>/dev/null | sed -n '1p' | tr -d '\r')
+    if [ -n "$pnpm_path" ]; then
+      "$pnpm_path" "$@"
+      return $?
+    fi
+  fi
+
+  echo "⚠ pnpm is unavailable; skipping the local OpenAPI check. CI will verify it."
+  return 0
+}
+
+run_openapi_generator() {
+  if [ -f node_modules/tsx/dist/cli.mjs ]; then
+    if command -v node >/dev/null 2>&1; then
+      SKIP_ENV_VALIDATION=true node node_modules/tsx/dist/cli.mjs scripts/generate-openapi.ts
+      return $?
+    fi
+
+    if command -v node.exe >/dev/null 2>&1; then
+      SKIP_ENV_VALIDATION=true node.exe node_modules/tsx/dist/cli.mjs scripts/generate-openapi.ts
+      return $?
+    fi
+  fi
+
+  run_pnpm gen:openapi
+}
+
 # stdin: <local-ref> <local-sha> <remote-ref> <remote-sha>, one line per pushed ref.
 while read -r local_ref local_sha remote_ref remote_sha; do
   # Ref deletion: nothing to validate.
@@ -28,7 +68,7 @@ while read -r local_ref local_sha remote_ref remote_sha; do
     exit 1
   fi
 
-  pnpm gen:openapi || exit 1
+  run_openapi_generator || exit 1
 
   if ! git diff --quiet "$local_sha" -- "$SPEC"; then
     echo "✖ $SPEC is out of date."
