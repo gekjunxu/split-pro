@@ -18,6 +18,7 @@ const createMockUser = (id: number, name: string): User => ({
   currency: 'SGD',
   defaultCurrency: null,
   emailVerified: null,
+  deletedAt: null,
   image: null,
   preferredLanguage: 'en',
   obapiProviderId: null,
@@ -42,7 +43,7 @@ const createEqualSplitState = (amount: bigint): AddExpenseState =>
     },
     paidBy: alice,
     expenseDate: new Date('2026-05-21'),
-  }) as AddExpenseState;
+  }) as unknown as AddExpenseState;
 
 describe('validateAndNormalizeOriginalExpenseFields', () => {
   it('calculates settlement amount from paid currency to settlement currency', () => {
