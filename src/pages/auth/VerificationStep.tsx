@@ -14,7 +14,9 @@ import { withAppBasePath } from '~/utils/appBasePath';
 const otpSchema = (t: TFunction) =>
   z.object({
     otp: z
-      .string({ required_error: t('errors.otp_required') })
+      .string({
+        error: (issue) => (undefined === issue.input ? t('errors.otp_required') : undefined),
+      })
       .length(5, { message: t('errors.otp_invalid') }),
   });
 
