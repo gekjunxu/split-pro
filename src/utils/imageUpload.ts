@@ -29,7 +29,7 @@ export const uploadImage = async (file: File): Promise<string> => {
   const formData = new FormData();
   formData.append('file', file);
 
-  const response = await fetch(withAppBasePath('/api/upload'), {
+  const response = await fetch(withAppBasePath('/api/v1/upload'), {
     method: 'POST',
     body: formData,
   });
