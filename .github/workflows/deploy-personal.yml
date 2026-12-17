@@ -65,6 +65,11 @@ jobs:
               fi
 
               cd "$DEPLOY_PATH"
+              if [ -n "$(git status --porcelain --untracked-files=normal)" ]; then
+                stash_message="deploy: preserve local changes $(date -u +%Y%m%dT%H%M%SZ)"
+                echo "Preserving local deployment checkout changes in stash: $stash_message"
+                git stash push --include-untracked -m "$stash_message"
+              fi
               git fetch origin "$DEPLOY_BRANCH"
               git checkout "$DEPLOY_BRANCH" 2>/dev/null || git checkout -b "$DEPLOY_BRANCH" FETCH_HEAD
               git pull --ff-only origin "$DEPLOY_BRANCH"
