@@ -157,15 +157,19 @@
                                           "defaultCurrency": { "type": ["string", "null"] },
                                           "createdAt": { "type": "string", "format": "date-time" },
                                           "updatedAt": { "type": "string", "format": "date-time" },
-                                          "publicId": { "type": "string" },
-                                          "splitwiseGroupId": { "type": ["string", "null"] },
-                                          "simplifyDebts": { "type": "boolean" },
                                           "archivedAt": {
                                             "oneOf": [
                                               { "type": "string", "format": "date-time" },
                                               { "type": "null" }
                                             ]
-                                          }
+                                          },
+                                          "publicId": { "type": "string" },
+                                          "frequentCurrencies": {
+                                            "type": "array",
+                                            "items": { "type": "string" }
+                                          },
+                                          "splitwiseGroupId": { "type": ["string", "null"] },
+                                          "simplifyDebts": { "type": "boolean" }
                                         },
                                         "required": [
                                           "name",
@@ -175,10 +179,11 @@
                                           "defaultCurrency",
                                           "createdAt",
                                           "updatedAt",
+                                          "archivedAt",
                                           "publicId",
+                                          "frequentCurrencies",
                                           "splitwiseGroupId",
-                                          "simplifyDebts",
-                                          "archivedAt"
+                                          "simplifyDebts"
                                         ],
                                         "additionalProperties": false
                                       },
@@ -201,6 +206,12 @@
                                   "paidBy": { "type": "number" },
                                   "addedBy": { "type": "number" },
                                   "category": { "type": "string" },
+                                  "originalAmount": {
+                                    "oneOf": [
+                                      { "type": "integer", "format": "bigint" },
+                                      { "type": "null" }
+                                    ]
+                                  },
                                   "splitType": {
                                     "type": "string",
                                     "enum": [
@@ -213,12 +224,30 @@
                                       "CURRENCY_CONVERSION"
                                     ]
                                   },
+                                  "splitShares": {
+                                    "oneOf": [
+                                      { "type": "string" },
+                                      { "type": "number" },
+                                      {
+                                        "type": "object",
+                                        "additionalProperties": {
+                                          "$ref": "#/components/schemas/RecursiveType"
+                                        }
+                                      },
+                                      { "$ref": "#/components/schemas/JsonArray" },
+                                      { "type": "boolean" },
+                                      { "type": "null" }
+                                    ]
+                                  },
                                   "expenseDate": { "type": "string", "format": "date-time" },
+                                  "originalCurrency": { "type": ["string", "null"] },
+                                  "conversionRate": { "type": ["number", "null"] },
                                   "fileKey": { "type": ["string", "null"] },
                                   "deletedBy": { "type": ["number", "null"] },
                                   "updatedBy": { "type": ["number", "null"] },
                                   "transactionId": { "type": ["string", "null"] },
                                   "recurrenceId": { "type": ["number", "null"] },
+                                  "cardId": { "type": ["number", "null"] },
                                   "conversionToId": { "type": ["string", "null"] }
                                 },
                                 "required": [
@@ -234,13 +263,18 @@
                                   "paidBy",
                                   "addedBy",
                                   "category",
+                                  "originalAmount",
                                   "splitType",
+                                  "splitShares",
                                   "expenseDate",
+                                  "originalCurrency",
+                                  "conversionRate",
                                   "fileKey",
                                   "deletedBy",
                                   "updatedBy",
                                   "transactionId",
                                   "recurrenceId",
+                                  "cardId",
                                   "conversionToId"
                                 ],
                                 "additionalProperties": false
@@ -617,15 +651,19 @@
                                       "defaultCurrency": { "type": ["string", "null"] },
                                       "createdAt": { "type": "string", "format": "date-time" },
                                       "updatedAt": { "type": "string", "format": "date-time" },
-                                      "publicId": { "type": "string" },
-                                      "splitwiseGroupId": { "type": ["string", "null"] },
-                                      "simplifyDebts": { "type": "boolean" },
                                       "archivedAt": {
                                         "oneOf": [
                                           { "type": "string", "format": "date-time" },
                                           { "type": "null" }
                                         ]
-                                      }
+                                      },
+                                      "publicId": { "type": "string" },
+                                      "frequentCurrencies": {
+                                        "type": "array",
+                                        "items": { "type": "string" }
+                                      },
+                                      "splitwiseGroupId": { "type": ["string", "null"] },
+                                      "simplifyDebts": { "type": "boolean" }
                                     },
                                     "required": [
                                       "groupDefaultSplit",
@@ -637,10 +675,11 @@
                                       "defaultCurrency",
                                       "createdAt",
                                       "updatedAt",
+                                      "archivedAt",
                                       "publicId",
+                                      "frequentCurrencies",
                                       "splitwiseGroupId",
-                                      "simplifyDebts",
-                                      "archivedAt"
+                                      "simplifyDebts"
                                     ],
                                     "additionalProperties": false
                                   }
@@ -789,15 +828,19 @@
                                       "defaultCurrency": { "type": ["string", "null"] },
                                       "createdAt": { "type": "string", "format": "date-time" },
                                       "updatedAt": { "type": "string", "format": "date-time" },
-                                      "publicId": { "type": "string" },
-                                      "splitwiseGroupId": { "type": ["string", "null"] },
-                                      "simplifyDebts": { "type": "boolean" },
                                       "archivedAt": {
                                         "oneOf": [
                                           { "type": "string", "format": "date-time" },
                                           { "type": "null" }
                                         ]
-                                      }
+                                      },
+                                      "publicId": { "type": "string" },
+                                      "frequentCurrencies": {
+                                        "type": "array",
+                                        "items": { "type": "string" }
+                                      },
+                                      "splitwiseGroupId": { "type": ["string", "null"] },
+                                      "simplifyDebts": { "type": "boolean" }
                                     },
                                     "required": [
                                       "defaultSplit",
@@ -810,10 +853,11 @@
                                       "defaultCurrency",
                                       "createdAt",
                                       "updatedAt",
+                                      "archivedAt",
                                       "publicId",
+                                      "frequentCurrencies",
                                       "splitwiseGroupId",
-                                      "simplifyDebts",
-                                      "archivedAt"
+                                      "simplifyDebts"
                                     ],
                                     "additionalProperties": false
                                   }
@@ -1011,15 +1055,19 @@
                                 "defaultCurrency": { "type": ["string", "null"] },
                                 "createdAt": { "type": "string", "format": "date-time" },
                                 "updatedAt": { "type": "string", "format": "date-time" },
-                                "publicId": { "type": "string" },
-                                "splitwiseGroupId": { "type": ["string", "null"] },
-                                "simplifyDebts": { "type": "boolean" },
                                 "archivedAt": {
                                   "oneOf": [
                                     { "type": "string", "format": "date-time" },
                                     { "type": "null" }
                                   ]
-                                }
+                                },
+                                "publicId": { "type": "string" },
+                                "frequentCurrencies": {
+                                  "type": "array",
+                                  "items": { "type": "string" }
+                                },
+                                "splitwiseGroupId": { "type": ["string", "null"] },
+                                "simplifyDebts": { "type": "boolean" }
                               },
                               "required": [
                                 "defaultSplit",
@@ -1034,10 +1082,11 @@
                                 "defaultCurrency",
                                 "createdAt",
                                 "updatedAt",
+                                "archivedAt",
                                 "publicId",
+                                "frequentCurrencies",
                                 "splitwiseGroupId",
-                                "simplifyDebts",
-                                "archivedAt"
+                                "simplifyDebts"
                               ],
                               "additionalProperties": false
                             },
@@ -1205,6 +1254,67 @@
                                   "expense": {
                                     "type": "object",
                                     "properties": {
+                                      "card": {
+                                        "oneOf": [
+                                          {
+                                            "type": "object",
+                                            "properties": {
+                                              "type": { "type": "string" },
+                                              "name": { "type": "string" },
+                                              "id": { "type": "number" },
+                                              "userId": { "type": "number" },
+                                              "defaultCurrency": { "type": ["string", "null"] },
+                                              "groupId": { "type": ["number", "null"] },
+                                              "createdAt": {
+                                                "type": "string",
+                                                "format": "date-time"
+                                              },
+                                              "updatedAt": {
+                                                "type": "string",
+                                                "format": "date-time"
+                                              },
+                                              "issuer": { "type": ["string", "null"] },
+                                              "network": { "type": ["string", "null"] },
+                                              "notes": { "type": ["string", "null"] },
+                                              "settlementCurrency": { "type": ["string", "null"] },
+                                              "defaultRate": { "type": ["number", "null"] },
+                                              "autoConvertToSettlement": { "type": "boolean" },
+                                              "startingBalance": {
+                                                "oneOf": [
+                                                  { "type": "integer", "format": "bigint" },
+                                                  { "type": "null" }
+                                                ]
+                                              },
+                                              "archivedAt": {
+                                                "oneOf": [
+                                                  { "type": "string", "format": "date-time" },
+                                                  { "type": "null" }
+                                                ]
+                                              }
+                                            },
+                                            "required": [
+                                              "type",
+                                              "name",
+                                              "id",
+                                              "userId",
+                                              "defaultCurrency",
+                                              "groupId",
+                                              "createdAt",
+                                              "updatedAt",
+                                              "issuer",
+                                              "network",
+                                              "notes",
+                                              "settlementCurrency",
+                                              "defaultRate",
+                                              "autoConvertToSettlement",
+                                              "startingBalance",
+                                              "archivedAt"
+                                            ],
+                                            "additionalProperties": false
+                                          },
+                                          { "type": "null" }
+                                        ]
+                                      },
                                       "deletedByUser": {
                                         "oneOf": [
                                           {
@@ -1266,6 +1376,12 @@
                                       "paidBy": { "type": "number" },
                                       "addedBy": { "type": "number" },
                                       "category": { "type": "string" },
+                                      "originalAmount": {
+                                        "oneOf": [
+                                          { "type": "integer", "format": "bigint" },
+                                          { "type": "null" }
+                                        ]
+                                      },
                                       "splitType": {
                                         "type": "string",
                                         "enum": [
@@ -1278,15 +1394,34 @@
                                           "CURRENCY_CONVERSION"
                                         ]
                                       },
+                                      "splitShares": {
+                                        "oneOf": [
+                                          { "type": "string" },
+                                          { "type": "number" },
+                                          {
+                                            "type": "object",
+                                            "additionalProperties": {
+                                              "$ref": "#/components/schemas/RecursiveType"
+                                            }
+                                          },
+                                          { "$ref": "#/components/schemas/JsonArray" },
+                                          { "type": "boolean" },
+                                          { "type": "null" }
+                                        ]
+                                      },
                                       "expenseDate": { "type": "string", "format": "date-time" },
+                                      "originalCurrency": { "type": ["string", "null"] },
+                                      "conversionRate": { "type": ["number", "null"] },
                                       "fileKey": { "type": ["string", "null"] },
                                       "deletedBy": { "type": ["number", "null"] },
                                       "updatedBy": { "type": ["number", "null"] },
                                       "transactionId": { "type": ["string", "null"] },
                                       "recurrenceId": { "type": ["number", "null"] },
+                                      "cardId": { "type": ["number", "null"] },
                                       "conversionToId": { "type": ["string", "null"] }
                                     },
                                     "required": [
+                                      "card",
                                       "deletedByUser",
                                       "paidByUser",
                                       "name",
@@ -1300,13 +1435,18 @@
                                       "paidBy",
                                       "addedBy",
                                       "category",
+                                      "originalAmount",
                                       "splitType",
+                                      "splitShares",
                                       "expenseDate",
+                                      "originalCurrency",
+                                      "conversionRate",
                                       "fileKey",
                                       "deletedBy",
                                       "updatedBy",
                                       "transactionId",
                                       "recurrenceId",
+                                      "cardId",
                                       "conversionToId"
                                     ],
                                     "additionalProperties": false
@@ -1407,6 +1547,61 @@
                               "items": {
                                 "type": "object",
                                 "properties": {
+                                  "card": {
+                                    "oneOf": [
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "type": { "type": "string" },
+                                          "name": { "type": "string" },
+                                          "id": { "type": "number" },
+                                          "userId": { "type": "number" },
+                                          "defaultCurrency": { "type": ["string", "null"] },
+                                          "groupId": { "type": ["number", "null"] },
+                                          "createdAt": { "type": "string", "format": "date-time" },
+                                          "updatedAt": { "type": "string", "format": "date-time" },
+                                          "issuer": { "type": ["string", "null"] },
+                                          "network": { "type": ["string", "null"] },
+                                          "notes": { "type": ["string", "null"] },
+                                          "settlementCurrency": { "type": ["string", "null"] },
+                                          "defaultRate": { "type": ["number", "null"] },
+                                          "autoConvertToSettlement": { "type": "boolean" },
+                                          "startingBalance": {
+                                            "oneOf": [
+                                              { "type": "integer", "format": "bigint" },
+                                              { "type": "null" }
+                                            ]
+                                          },
+                                          "archivedAt": {
+                                            "oneOf": [
+                                              { "type": "string", "format": "date-time" },
+                                              { "type": "null" }
+                                            ]
+                                          }
+                                        },
+                                        "required": [
+                                          "type",
+                                          "name",
+                                          "id",
+                                          "userId",
+                                          "defaultCurrency",
+                                          "groupId",
+                                          "createdAt",
+                                          "updatedAt",
+                                          "issuer",
+                                          "network",
+                                          "notes",
+                                          "settlementCurrency",
+                                          "defaultRate",
+                                          "autoConvertToSettlement",
+                                          "startingBalance",
+                                          "archivedAt"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      { "type": "null" }
+                                    ]
+                                  },
                                   "group": {
                                     "oneOf": [
                                       {
@@ -1456,6 +1651,12 @@
                                           "paidBy": { "type": "number" },
                                           "addedBy": { "type": "number" },
                                           "category": { "type": "string" },
+                                          "originalAmount": {
+                                            "oneOf": [
+                                              { "type": "integer", "format": "bigint" },
+                                              { "type": "null" }
+                                            ]
+                                          },
                                           "splitType": {
                                             "type": "string",
                                             "enum": [
@@ -1468,15 +1669,33 @@
                                               "CURRENCY_CONVERSION"
                                             ]
                                           },
+                                          "splitShares": {
+                                            "oneOf": [
+                                              { "type": "string" },
+                                              { "type": "number" },
+                                              {
+                                                "type": "object",
+                                                "additionalProperties": {
+                                                  "$ref": "#/components/schemas/RecursiveType"
+                                                }
+                                              },
+                                              { "$ref": "#/components/schemas/JsonArray" },
+                                              { "type": "boolean" },
+                                              { "type": "null" }
+                                            ]
+                                          },
                                           "expenseDate": {
                                             "type": "string",
                                             "format": "date-time"
                                           },
+                                          "originalCurrency": { "type": ["string", "null"] },
+                                          "conversionRate": { "type": ["number", "null"] },
                                           "fileKey": { "type": ["string", "null"] },
                                           "deletedBy": { "type": ["number", "null"] },
                                           "updatedBy": { "type": ["number", "null"] },
                                           "transactionId": { "type": ["string", "null"] },
                                           "recurrenceId": { "type": ["number", "null"] },
+                                          "cardId": { "type": ["number", "null"] },
                                           "conversionToId": { "type": ["string", "null"] }
                                         },
                                         "required": [
@@ -1491,13 +1710,18 @@
                                           "paidBy",
                                           "addedBy",
                                           "category",
+                                          "originalAmount",
                                           "splitType",
+                                          "splitShares",
                                           "expenseDate",
+                                          "originalCurrency",
+                                          "conversionRate",
                                           "fileKey",
                                           "deletedBy",
                                           "updatedBy",
                                           "transactionId",
                                           "recurrenceId",
+                                          "cardId",
                                           "conversionToId"
                                         ],
                                         "additionalProperties": false
@@ -1566,6 +1790,12 @@
                                   "paidBy": { "type": "number" },
                                   "addedBy": { "type": "number" },
                                   "category": { "type": "string" },
+                                  "originalAmount": {
+                                    "oneOf": [
+                                      { "type": "integer", "format": "bigint" },
+                                      { "type": "null" }
+                                    ]
+                                  },
                                   "splitType": {
                                     "type": "string",
                                     "enum": [
@@ -1578,15 +1808,34 @@
                                       "CURRENCY_CONVERSION"
                                     ]
                                   },
+                                  "splitShares": {
+                                    "oneOf": [
+                                      { "type": "string" },
+                                      { "type": "number" },
+                                      {
+                                        "type": "object",
+                                        "additionalProperties": {
+                                          "$ref": "#/components/schemas/RecursiveType"
+                                        }
+                                      },
+                                      { "$ref": "#/components/schemas/JsonArray" },
+                                      { "type": "boolean" },
+                                      { "type": "null" }
+                                    ]
+                                  },
                                   "expenseDate": { "type": "string", "format": "date-time" },
+                                  "originalCurrency": { "type": ["string", "null"] },
+                                  "conversionRate": { "type": ["number", "null"] },
                                   "fileKey": { "type": ["string", "null"] },
                                   "deletedBy": { "type": ["number", "null"] },
                                   "updatedBy": { "type": ["number", "null"] },
                                   "transactionId": { "type": ["string", "null"] },
                                   "recurrenceId": { "type": ["number", "null"] },
+                                  "cardId": { "type": ["number", "null"] },
                                   "conversionToId": { "type": ["string", "null"] }
                                 },
                                 "required": [
+                                  "card",
                                   "group",
                                   "expenseParticipants",
                                   "conversionTo",
@@ -1602,13 +1851,18 @@
                                   "paidBy",
                                   "addedBy",
                                   "category",
+                                  "originalAmount",
                                   "splitType",
+                                  "splitShares",
                                   "expenseDate",
+                                  "originalCurrency",
+                                  "conversionRate",
                                   "fileKey",
                                   "deletedBy",
                                   "updatedBy",
                                   "transactionId",
                                   "recurrenceId",
+                                  "cardId",
                                   "conversionToId"
                                 ],
                                 "additionalProperties": false
@@ -1704,6 +1958,61 @@
                               "items": {
                                 "type": "object",
                                 "properties": {
+                                  "card": {
+                                    "oneOf": [
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "type": { "type": "string" },
+                                          "name": { "type": "string" },
+                                          "id": { "type": "number" },
+                                          "userId": { "type": "number" },
+                                          "defaultCurrency": { "type": ["string", "null"] },
+                                          "groupId": { "type": ["number", "null"] },
+                                          "createdAt": { "type": "string", "format": "date-time" },
+                                          "updatedAt": { "type": "string", "format": "date-time" },
+                                          "issuer": { "type": ["string", "null"] },
+                                          "network": { "type": ["string", "null"] },
+                                          "notes": { "type": ["string", "null"] },
+                                          "settlementCurrency": { "type": ["string", "null"] },
+                                          "defaultRate": { "type": ["number", "null"] },
+                                          "autoConvertToSettlement": { "type": "boolean" },
+                                          "startingBalance": {
+                                            "oneOf": [
+                                              { "type": "integer", "format": "bigint" },
+                                              { "type": "null" }
+                                            ]
+                                          },
+                                          "archivedAt": {
+                                            "oneOf": [
+                                              { "type": "string", "format": "date-time" },
+                                              { "type": "null" }
+                                            ]
+                                          }
+                                        },
+                                        "required": [
+                                          "type",
+                                          "name",
+                                          "id",
+                                          "userId",
+                                          "defaultCurrency",
+                                          "groupId",
+                                          "createdAt",
+                                          "updatedAt",
+                                          "issuer",
+                                          "network",
+                                          "notes",
+                                          "settlementCurrency",
+                                          "defaultRate",
+                                          "autoConvertToSettlement",
+                                          "startingBalance",
+                                          "archivedAt"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      { "type": "null" }
+                                    ]
+                                  },
                                   "expenseParticipants": {
                                     "type": "array",
                                     "items": {
@@ -1788,6 +2097,12 @@
                                           "paidBy": { "type": "number" },
                                           "addedBy": { "type": "number" },
                                           "category": { "type": "string" },
+                                          "originalAmount": {
+                                            "oneOf": [
+                                              { "type": "integer", "format": "bigint" },
+                                              { "type": "null" }
+                                            ]
+                                          },
                                           "splitType": {
                                             "type": "string",
                                             "enum": [
@@ -1800,15 +2115,33 @@
                                               "CURRENCY_CONVERSION"
                                             ]
                                           },
+                                          "splitShares": {
+                                            "oneOf": [
+                                              { "type": "string" },
+                                              { "type": "number" },
+                                              {
+                                                "type": "object",
+                                                "additionalProperties": {
+                                                  "$ref": "#/components/schemas/RecursiveType"
+                                                }
+                                              },
+                                              { "$ref": "#/components/schemas/JsonArray" },
+                                              { "type": "boolean" },
+                                              { "type": "null" }
+                                            ]
+                                          },
                                           "expenseDate": {
                                             "type": "string",
                                             "format": "date-time"
                                           },
+                                          "originalCurrency": { "type": ["string", "null"] },
+                                          "conversionRate": { "type": ["number", "null"] },
                                           "fileKey": { "type": ["string", "null"] },
                                           "deletedBy": { "type": ["number", "null"] },
                                           "updatedBy": { "type": ["number", "null"] },
                                           "transactionId": { "type": ["string", "null"] },
                                           "recurrenceId": { "type": ["number", "null"] },
+                                          "cardId": { "type": ["number", "null"] },
                                           "conversionToId": { "type": ["string", "null"] }
                                         },
                                         "required": [
@@ -1823,13 +2156,18 @@
                                           "paidBy",
                                           "addedBy",
                                           "category",
+                                          "originalAmount",
                                           "splitType",
+                                          "splitShares",
                                           "expenseDate",
+                                          "originalCurrency",
+                                          "conversionRate",
                                           "fileKey",
                                           "deletedBy",
                                           "updatedBy",
                                           "transactionId",
                                           "recurrenceId",
+                                          "cardId",
                                           "conversionToId"
                                         ],
                                         "additionalProperties": false
@@ -1898,6 +2236,12 @@
                                   "paidBy": { "type": "number" },
                                   "addedBy": { "type": "number" },
                                   "category": { "type": "string" },
+                                  "originalAmount": {
+                                    "oneOf": [
+                                      { "type": "integer", "format": "bigint" },
+                                      { "type": "null" }
+                                    ]
+                                  },
                                   "splitType": {
                                     "type": "string",
                                     "enum": [
@@ -1910,15 +2254,34 @@
                                       "CURRENCY_CONVERSION"
                                     ]
                                   },
+                                  "splitShares": {
+                                    "oneOf": [
+                                      { "type": "string" },
+                                      { "type": "number" },
+                                      {
+                                        "type": "object",
+                                        "additionalProperties": {
+                                          "$ref": "#/components/schemas/RecursiveType"
+                                        }
+                                      },
+                                      { "$ref": "#/components/schemas/JsonArray" },
+                                      { "type": "boolean" },
+                                      { "type": "null" }
+                                    ]
+                                  },
                                   "expenseDate": { "type": "string", "format": "date-time" },
+                                  "originalCurrency": { "type": ["string", "null"] },
+                                  "conversionRate": { "type": ["number", "null"] },
                                   "fileKey": { "type": ["string", "null"] },
                                   "deletedBy": { "type": ["number", "null"] },
                                   "updatedBy": { "type": ["number", "null"] },
                                   "transactionId": { "type": ["string", "null"] },
                                   "recurrenceId": { "type": ["number", "null"] },
+                                  "cardId": { "type": ["number", "null"] },
                                   "conversionToId": { "type": ["string", "null"] }
                                 },
                                 "required": [
+                                  "card",
                                   "expenseParticipants",
                                   "deletedByUser",
                                   "conversionTo",
@@ -1934,13 +2297,18 @@
                                   "paidBy",
                                   "addedBy",
                                   "category",
+                                  "originalAmount",
                                   "splitType",
+                                  "splitShares",
                                   "expenseDate",
+                                  "originalCurrency",
+                                  "conversionRate",
                                   "fileKey",
                                   "deletedBy",
                                   "updatedBy",
                                   "transactionId",
                                   "recurrenceId",
+                                  "cardId",
                                   "conversionToId"
                                 ],
                                 "additionalProperties": false
@@ -2033,6 +2401,61 @@
                             {
                               "type": "object",
                               "properties": {
+                                "card": {
+                                  "oneOf": [
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "type": { "type": "string" },
+                                        "name": { "type": "string" },
+                                        "id": { "type": "number" },
+                                        "userId": { "type": "number" },
+                                        "defaultCurrency": { "type": ["string", "null"] },
+                                        "groupId": { "type": ["number", "null"] },
+                                        "createdAt": { "type": "string", "format": "date-time" },
+                                        "updatedAt": { "type": "string", "format": "date-time" },
+                                        "issuer": { "type": ["string", "null"] },
+                                        "network": { "type": ["string", "null"] },
+                                        "notes": { "type": ["string", "null"] },
+                                        "settlementCurrency": { "type": ["string", "null"] },
+                                        "defaultRate": { "type": ["number", "null"] },
+                                        "autoConvertToSettlement": { "type": "boolean" },
+                                        "startingBalance": {
+                                          "oneOf": [
+                                            { "type": "integer", "format": "bigint" },
+                                            { "type": "null" }
+                                          ]
+                                        },
+                                        "archivedAt": {
+                                          "oneOf": [
+                                            { "type": "string", "format": "date-time" },
+                                            { "type": "null" }
+                                          ]
+                                        }
+                                      },
+                                      "required": [
+                                        "type",
+                                        "name",
+                                        "id",
+                                        "userId",
+                                        "defaultCurrency",
+                                        "groupId",
+                                        "createdAt",
+                                        "updatedAt",
+                                        "issuer",
+                                        "network",
+                                        "notes",
+                                        "settlementCurrency",
+                                        "defaultRate",
+                                        "autoConvertToSettlement",
+                                        "startingBalance",
+                                        "archivedAt"
+                                      ],
+                                      "additionalProperties": false
+                                    },
+                                    { "type": "null" }
+                                  ]
+                                },
                                 "group": {
                                   "oneOf": [
                                     {
@@ -2045,15 +2468,19 @@
                                         "defaultCurrency": { "type": ["string", "null"] },
                                         "createdAt": { "type": "string", "format": "date-time" },
                                         "updatedAt": { "type": "string", "format": "date-time" },
-                                        "publicId": { "type": "string" },
-                                        "splitwiseGroupId": { "type": ["string", "null"] },
-                                        "simplifyDebts": { "type": "boolean" },
                                         "archivedAt": {
                                           "oneOf": [
                                             { "type": "string", "format": "date-time" },
                                             { "type": "null" }
                                           ]
-                                        }
+                                        },
+                                        "publicId": { "type": "string" },
+                                        "frequentCurrencies": {
+                                          "type": "array",
+                                          "items": { "type": "string" }
+                                        },
+                                        "splitwiseGroupId": { "type": ["string", "null"] },
+                                        "simplifyDebts": { "type": "boolean" }
                                       },
                                       "required": [
                                         "name",
@@ -2063,10 +2490,11 @@
                                         "defaultCurrency",
                                         "createdAt",
                                         "updatedAt",
+                                        "archivedAt",
                                         "publicId",
+                                        "frequentCurrencies",
                                         "splitwiseGroupId",
-                                        "simplifyDebts",
-                                        "archivedAt"
+                                        "simplifyDebts"
                                       ],
                                       "additionalProperties": false
                                     },
@@ -2344,6 +2772,12 @@
                                         "paidBy": { "type": "number" },
                                         "addedBy": { "type": "number" },
                                         "category": { "type": "string" },
+                                        "originalAmount": {
+                                          "oneOf": [
+                                            { "type": "integer", "format": "bigint" },
+                                            { "type": "null" }
+                                          ]
+                                        },
                                         "splitType": {
                                           "type": "string",
                                           "enum": [
@@ -2356,12 +2790,30 @@
                                             "CURRENCY_CONVERSION"
                                           ]
                                         },
+                                        "splitShares": {
+                                          "oneOf": [
+                                            { "type": "string" },
+                                            { "type": "number" },
+                                            {
+                                              "type": "object",
+                                              "additionalProperties": {
+                                                "$ref": "#/components/schemas/RecursiveType"
+                                              }
+                                            },
+                                            { "$ref": "#/components/schemas/JsonArray" },
+                                            { "type": "boolean" },
+                                            { "type": "null" }
+                                          ]
+                                        },
                                         "expenseDate": { "type": "string", "format": "date-time" },
+                                        "originalCurrency": { "type": ["string", "null"] },
+                                        "conversionRate": { "type": ["number", "null"] },
                                         "fileKey": { "type": ["string", "null"] },
                                         "deletedBy": { "type": ["number", "null"] },
                                         "updatedBy": { "type": ["number", "null"] },
                                         "transactionId": { "type": ["string", "null"] },
                                         "recurrenceId": { "type": ["number", "null"] },
+                                        "cardId": { "type": ["number", "null"] },
                                         "conversionToId": { "type": ["string", "null"] }
                                       },
                                       "required": [
@@ -2377,13 +2829,18 @@
                                         "paidBy",
                                         "addedBy",
                                         "category",
+                                        "originalAmount",
                                         "splitType",
+                                        "splitShares",
                                         "expenseDate",
+                                        "originalCurrency",
+                                        "conversionRate",
                                         "fileKey",
                                         "deletedBy",
                                         "updatedBy",
                                         "transactionId",
                                         "recurrenceId",
+                                        "cardId",
                                         "conversionToId"
                                       ],
                                       "additionalProperties": false
@@ -2538,6 +2995,12 @@
                                 "paidBy": { "type": "number" },
                                 "addedBy": { "type": "number" },
                                 "category": { "type": "string" },
+                                "originalAmount": {
+                                  "oneOf": [
+                                    { "type": "integer", "format": "bigint" },
+                                    { "type": "null" }
+                                  ]
+                                },
                                 "splitType": {
                                   "type": "string",
                                   "enum": [
@@ -2550,15 +3013,34 @@
                                     "CURRENCY_CONVERSION"
                                   ]
                                 },
+                                "splitShares": {
+                                  "oneOf": [
+                                    { "type": "string" },
+                                    { "type": "number" },
+                                    {
+                                      "type": "object",
+                                      "additionalProperties": {
+                                        "$ref": "#/components/schemas/RecursiveType"
+                                      }
+                                    },
+                                    { "$ref": "#/components/schemas/JsonArray" },
+                                    { "type": "boolean" },
+                                    { "type": "null" }
+                                  ]
+                                },
                                 "expenseDate": { "type": "string", "format": "date-time" },
+                                "originalCurrency": { "type": ["string", "null"] },
+                                "conversionRate": { "type": ["number", "null"] },
                                 "fileKey": { "type": ["string", "null"] },
                                 "deletedBy": { "type": ["number", "null"] },
                                 "updatedBy": { "type": ["number", "null"] },
                                 "transactionId": { "type": ["string", "null"] },
                                 "recurrenceId": { "type": ["number", "null"] },
+                                "cardId": { "type": ["number", "null"] },
                                 "conversionToId": { "type": ["string", "null"] }
                               },
                               "required": [
+                                "card",
                                 "group",
                                 "expenseNotes",
                                 "expenseParticipants",
@@ -2579,13 +3061,18 @@
                                 "paidBy",
                                 "addedBy",
                                 "category",
+                                "originalAmount",
                                 "splitType",
+                                "splitShares",
                                 "expenseDate",
+                                "originalCurrency",
+                                "conversionRate",
                                 "fileKey",
                                 "deletedBy",
                                 "updatedBy",
                                 "transactionId",
                                 "recurrenceId",
+                                "cardId",
                                 "conversionToId"
                               ],
                               "additionalProperties": false
@@ -2711,6 +3198,19 @@
                       }
                     },
                     "initialComment": { "type": "string" },
+                    "splitShares": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "object",
+                        "additionalProperties": { "type": "string" }
+                      }
+                    },
+                    "originalAmount": {
+                      "oneOf": [{ "type": "integer", "format": "bigint" }, { "type": "null" }]
+                    },
+                    "originalCurrency": { "type": ["string", "null"] },
+                    "conversionRate": { "type": ["number", "null"] },
+                    "cardId": { "type": ["number", "null"] },
                     "fileKey": { "type": "string" },
                     "transactionId": { "type": "string" },
                     "expenseId": { "type": "string" },
@@ -2823,15 +3323,6 @@
   },
   "components": {
     "schemas": {
-      "SerializedDefaultSplitConfig": {
-        "type": "object",
-        "properties": {
-          "splitType": { "type": "string", "enum": ["EQUAL", "PERCENTAGE", "SHARE"] },
-          "shares": { "type": "object", "additionalProperties": { "type": "string" } }
-        },
-        "required": ["splitType", "shares"],
-        "additionalProperties": false
-      },
       "RecursiveType": {
         "oneOf": [
           { "type": "string" },
@@ -2929,6 +3420,15 @@
           "toSpliced",
           "with"
         ],
+        "additionalProperties": false
+      },
+      "SerializedDefaultSplitConfig": {
+        "type": "object",
+        "properties": {
+          "splitType": { "type": "string", "enum": ["EQUAL", "PERCENTAGE", "SHARE"] },
+          "shares": { "type": "object", "additionalProperties": { "type": "string" } }
+        },
+        "required": ["splitType", "shares"],
         "additionalProperties": false
       },
       "$ZodFlattenedError": {
