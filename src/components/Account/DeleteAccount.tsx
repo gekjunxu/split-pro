@@ -15,6 +15,7 @@ import {
 } from '~/components/ui/alert-dialog';
 import { Button } from '~/components/ui/button';
 import { api } from '~/utils/api';
+import { withAppBasePath } from '~/utils/appBasePath';
 
 export const DeleteAccount = () => {
   const { t } = useTranslation();
@@ -50,7 +51,7 @@ export const DeleteAccount = () => {
       } finally {
         // A full navigation also discards query caches and in-memory expense drafts.
         // The server has already revoked every session, even if cleanup fails.
-        window.location.replace('/auth/signin');
+        window.location.replace(withAppBasePath('/auth/signin'));
       }
     }
   };

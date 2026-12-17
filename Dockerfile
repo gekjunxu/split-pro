@@ -6,6 +6,7 @@ FROM node:${NODE_VERSION}-alpine${ALPINE_VERSION} AS base
 ARG APP_VERSION
 ARG GIT_SHA
 ARG NEXT_PUBLIC_APP_BASE_PATH
+ARG NEXTAUTH_URL
 
 ENV SKIP_ENV_VALIDATION="true"
 ENV DOCKER_OUTPUT=1
@@ -15,6 +16,10 @@ ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
 ENV NEXT_PUBLIC_APP_VERSION=${APP_VERSION}
 ENV NEXT_PUBLIC_GIT_SHA=${GIT_SHA}
 ENV NEXT_PUBLIC_APP_BASE_PATH=${NEXT_PUBLIC_APP_BASE_PATH}
+# Needed at build time so next.config.js can inline it into the client bundle;
+# next-auth's browser client reads process.env.NEXTAUTH_URL to derive its API
+# basePath and otherwise falls back to root-relative /api/auth.
+ENV NEXTAUTH_URL=${NEXTAUTH_URL}
 
 RUN apk update && apk add --no-cache libc6-compat
 

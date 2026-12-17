@@ -31,6 +31,7 @@ services:
         APP_VERSION: upstream-preview
         GIT_SHA: ${GIT_SHA:-}
         NEXT_PUBLIC_APP_BASE_PATH: /splitprointegration
+        NEXTAUTH_URL: ${NEXTAUTH_URL}
     image: splitpro-preview:local
     container_name: splitpro-preview-app
     restart: unless-stopped

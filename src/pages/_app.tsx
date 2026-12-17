@@ -157,7 +157,21 @@ const Auth: React.FC<{ Page: PageWithAuth; pageProps: AppProps['pageProps'] }> =
   Page,
   pageProps,
 }) => {
-  const { status, data, update } = useSession({ required: true });
+  // next-auth's built-in `required: true` redirect is root-relative
+  // (`/api/auth/signin`), which would escape the app's basePath and land on
+  // whatever else is served at the domain root. Mirror the default redirect
+  // but keep it inside the base path.
+  const { status, data, update } = useSession({
+    required: true,
+    onUnauthenticated: () => {
+      const params = new URLSearchParams({
+        error: 'SessionRequired',
+        callbackUrl: window.location.href,
+      });
+
+      window.location.href = withAppBasePath(`/auth/signin?${params.toString()}`);
+    },
+  });
   const [showSpinner, setShowSpinner] = useState(false);
   const updateUser = api.user.updateUserDetail.useMutation();
   const balanceSettings = api.user.getBalanceSettings.useQuery(undefined, {
