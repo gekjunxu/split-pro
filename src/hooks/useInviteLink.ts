@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react';
 import { toast } from 'sonner';
 
 import { useTranslationWithUtils } from '~/hooks/useTranslationWithUtils';
+import { withAppBasePath } from '~/utils/appBasePath';
 
 /** Shares a group's join link through the system share sheet, or copies it where sharing is unavailable. */
 export const useInviteLink = (group?: { name: string; publicId: string } | null) => {
@@ -26,7 +27,7 @@ export const useInviteLink = (group?: { name: string; publicId: string } | null)
     if (!group) {
       return;
     }
-    const inviteLink = `${window.location.origin}/join-group?groupId=${group.publicId}`;
+    const inviteLink = `${window.location.origin}${withAppBasePath(`/join-group?groupId=${group.publicId}`)}`;
 
     if (navigator.share) {
       try {
