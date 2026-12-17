@@ -10,7 +10,8 @@ import { shuffleArray } from '~/utils/array';
 import { BigMath } from '~/utils/numbers';
 import { cyrb128, splitmix32 } from '~/utils/random';
 
-export type Participant = User & { amount?: bigint };
+export type Participant = Pick<User, 'id' | 'name' | 'image'> &
+  Partial<Pick<User, 'email' | 'deletedAt'>> & { amount?: bigint };
 export type SplitShares = Record<number, Record<SplitType, bigint | undefined>>;
 
 export interface AddExpenseState {
@@ -31,7 +32,7 @@ export interface AddExpenseState {
   cardId?: number | null;
   category: string;
   nameOrEmail: string;
-  paidBy?: User;
+  paidBy?: Participant;
   showFriends: boolean;
   isFileUploading: boolean;
   fileKey?: string;
@@ -49,6 +50,7 @@ export interface AddExpenseState {
     setGroup: (group: Group | undefined) => void;
     addOrUpdateParticipant: (user: Participant) => void;
     setSplitShare: (splitType: SplitType, userId: number, share: bigint) => void;
+    splitRemainingAmount: () => void;
     applySplitPreset: (splitType: SplitType, shares: Record<number, bigint>) => void;
     setParticipants: (participants: Participant[], splitType?: SplitType) => void;
     removeParticipant: (userId: number) => void;
@@ -65,7 +67,7 @@ export interface AddExpenseState {
     clearOriginalExpense: () => void;
     setCategory: (category: string) => void;
     setNameOrEmail: (nameOrEmail: string) => void;
-    setPaidBy: (user: User) => void;
+    setPaidBy: (user: Participant) => void;
     setCurrentUser: (user: User) => void;
     setDescription: (description: string) => void;
     setFileUploading: (isFileUploading: boolean) => void;
@@ -127,6 +129,41 @@ export const useAddExpenseStore = create<AddExpenseState>()((set) => ({
             [splitType]: share,
           },
         };
+
+        return calculateParticipantSplit({ ...state, splitShares });
+      }),
+    splitRemainingAmount: () =>
+      set((state) => {
+        const { splitType, participants, amount } = state;
+        if (
+          (SplitType.EXACT !== splitType && SplitType.PERCENTAGE !== splitType) ||
+          0 === participants.length
+        ) {
+          return state;
+        }
+
+        const remaining =
+          (SplitType.PERCENTAGE === splitType ? 10000n : amount) -
+          participants.reduce(
+            (total, p) => total + (state.splitShares[p.id]?.[splitType] ?? 0n),
+            0n,
+          );
+        if (0n >= remaining) {
+          return state;
+        }
+
+        const count = BigInt(participants.length);
+        const share = remaining / count;
+        const remainder = remaining % count;
+        const splitShares = { ...state.splitShares };
+        participants.forEach((p, index) => {
+          const existing = state.splitShares[p.id] ?? initSplitShares();
+          splitShares[p.id] = {
+            ...existing,
+            [splitType]:
+              (existing[splitType] ?? 0n) + share + (BigInt(index) < remainder ? 1n : 0n),
+          };
+        });
 
         return calculateParticipantSplit({ ...state, splitShares });
       }),
@@ -429,7 +466,7 @@ export function calculateSplitShareBasedOnAmount(
   participants: Participant[],
   splitType: SplitType,
   splitShares: SplitShares,
-  paidBy?: User,
+  paidBy?: Participant,
 ) {
   switch (splitType) {
     case SplitType.EQUAL:

@@ -11,6 +11,7 @@ import superjson from 'superjson';
 
 import { type AppRouter } from '~/server/api/root';
 import { withAppBasePath } from '~/utils/appBasePath';
+import { TIME_ZONE_HEADER } from '~/utils/timeZone';
 
 export const getBaseUrl = () => {
   if ('undefined' !== typeof window) {
@@ -40,6 +41,10 @@ export const api = createTRPCNext<AppRouter>({
         httpBatchLink({
           url: `${getBaseUrl()}${withAppBasePath('/api/trpc')}`,
           transformer: superjson,
+          headers: () =>
+            'undefined' === typeof window
+              ? {}
+              : { [TIME_ZONE_HEADER]: Intl.DateTimeFormat().resolvedOptions().timeZone },
         }),
       ],
     };

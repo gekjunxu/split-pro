@@ -1,7 +1,41 @@
 // Filepath: /home/wiktor/kod/split-pro/src/utils/number.test.ts
-import { currencyConversion, getCurrencyHelpers } from '../utils/numbers';
+import {
+  currencyConversion,
+  formatApproximately,
+  getCurrencyHelpers,
+  toUIPercentage,
+} from '../utils/numbers';
 
 describe('getCurrencyHelpers', () => {
+  describe('expression input normalization', () => {
+    const { hasDuplicateDecimalSeparator, removeValidGroupingSeparators, sanitizeExpressionInput } =
+      getCurrencyHelpers({ locale: 'en-US', currency: 'USD' });
+
+    it('uses locale separators when normalizing grouped expression input', () => {
+      const normalized = removeValidGroupingSeparators('1,000,000+1');
+
+      expect(normalized).toBe('1000000+1');
+      expect(sanitizeExpressionInput(normalized)).toBe('1000000+1');
+      expect(sanitizeExpressionInput('1,5+2')).toBe('1.5+2');
+      expect(hasDuplicateDecimalSeparator('1.2.3+4')).toBe(true);
+    });
+  });
+
+  describe('expressionResultToBigInt', () => {
+    it('converts exact expression results to minor currency units', () => {
+      const { expressionResultToBigInt } = getCurrencyHelpers({ currency: 'USD' });
+
+      expect(expressionResultToBigInt({ numerator: 2739n, denominator: 100n })).toBe(2739n);
+      expect(expressionResultToBigInt({ numerator: 1n, denominator: 3n })).toBe(33n);
+    });
+
+    it('rounds results using the currency precision', () => {
+      const { expressionResultToBigInt } = getCurrencyHelpers({ currency: 'JPY' });
+
+      expect(expressionResultToBigInt({ numerator: 7n, denominator: 2n })).toBe(4n);
+    });
+  });
+
   describe('toUIString', () => {
     describe('en-US locale', () => {
       const locale = 'en-US';
@@ -269,5 +303,83 @@ describe('currencyConversion', () => {
     const res = currencyConversion({ from, to, amount, rate });
 
     expect(res).toBe(12345n);
+  });
+});
+
+describe('currency-aware expression evaluation', () => {
+  it('normalizes operands when changing from USD to JPY', () => {
+    const usd = getCurrencyHelpers({ currency: 'USD' });
+    const jpy = getCurrencyHelpers({ currency: 'JPY' });
+    const original = usd.evaluateExpressionInput('1.99+1.99');
+    expect(original.bigIntValue).toBe(398n);
+    expect(jpy.evaluateExpressionInput(original.strValue)).toEqual({
+      strValue: '1+1',
+      bigIntValue: 2n,
+    });
+  });
+  it('preserves invalid decimal input instead of evaluating a different amount', () => {
+    expect(getCurrencyHelpers({ currency: 'USD' }).evaluateExpressionInput('1.2.3+4')).toEqual({
+      strValue: '1.2.3+4',
+      bigIntValue: 0n,
+    });
+  });
+  it('evaluates grouped and alternate-decimal expressions', () => {
+    const helpers = getCurrencyHelpers({ currency: 'USD', locale: 'en-US' });
+    expect(helpers.evaluateExpressionInput('1,000+1').bigIntValue).toBe(100100n);
+    expect(helpers.evaluateExpressionInput('1,5+2').bigIntValue).toBe(350n);
+  });
+});
+
+describe('formatApproximately', () => {
+  it('should prefix the approximately sign for any formatter', () => {
+    const formatter = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+    expect(formatApproximately(formatter, 12.5)).toBe('~$12.50');
+  });
+
+  it('should fall back to ~ when formatRange is unavailable', () => {
+    const formatter = new Intl.NumberFormat('de', { style: 'percent' });
+    // Shadow the prototype method, as in browsers without Intl.NumberFormat v3.
+    Object.defineProperty(formatter, 'formatRange', { value: undefined });
+
+    expect(formatApproximately(formatter, 0.25)).toBe(`~${formatter.format(0.25)}`);
+  });
+});
+
+describe('toUIPercentage', () => {
+  describe('exact', () => {
+    it.each([
+      [0.25, '25%'],
+      [0, '0%'],
+      [1, '100%'],
+      [0.3333, '33%'],
+    ])('should format %p as %p in en-US', (value, expected) => {
+      expect(toUIPercentage('en-US', value)).toBe(expected);
+    });
+
+    it('should follow the locale percent pattern', () => {
+      expect(toUIPercentage('de', 0.25)).toBe(
+        new Intl.NumberFormat('de', { style: 'percent' }).format(0.25),
+      );
+      expect(toUIPercentage('tr', 0.25)).toBe('%25');
+    });
+  });
+
+  describe('approximate', () => {
+    it('should prefix the en-US approximately sign', () => {
+      expect(toUIPercentage('en-US', 0.25, { approximate: true })).toBe('~25%');
+    });
+
+    it.each(['de', 'fr', 'ja'])('should use the %s approximately sign', (locale) => {
+      const sign = new Intl.NumberFormat(locale, { style: 'percent' })
+        .formatRangeToParts(0.25, 0.25)
+        // TypeScript's Intl lib does not list the approximatelySign part type yet.
+        .find(({ type }) => 'approximatelySign' === (type as string))?.value;
+
+      expect(sign).toBeDefined();
+      expect(toUIPercentage(locale, 0.25, { approximate: true })).toContain(sign);
+      expect(toUIPercentage(locale, 0.25, { approximate: true })).not.toBe(
+        toUIPercentage(locale, 0.25),
+      );
+    });
   });
 });

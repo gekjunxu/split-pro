@@ -1,4 +1,5 @@
-import { HeartHandshakeIcon, Landmark, RefreshCcwDot, X } from 'lucide-react';
+import { TRPCClientError } from '@trpc/client';
+import { HeartHandshakeIcon, Landmark, MessageSquare, RefreshCcwDot, X } from 'lucide-react';
 import { useSession } from 'next-auth/react';
 import { useTranslation } from 'next-i18next';
 import Link from 'next/link';
@@ -21,24 +22,29 @@ import { CurrencyConversion } from '../Friend/CurrencyConversion';
 import { Button } from '../ui/button';
 import { CurrencyConversionIcon } from '../ui/categoryIcons';
 import { CurrencyInput } from '../ui/currency-input';
-import { Input } from '../ui/input';
+import { Input, MultilineInput } from '../ui/input';
 import AddBankTransactions from './AddBankTransactions';
 import { CardSelector } from './CardSelector';
 import { CategoryPicker } from './CategoryPicker';
 import { CurrencyPicker } from './CurrencyPicker';
 import { DateSelector } from './DateSelector';
 import { OriginalExpenseDetails } from './OriginalExpenseDetails';
+import { EditRecurrenceDialog } from '../Expense/EditRecurrenceDialog';
 import { RecurrenceInput } from './RecurrenceInput';
 import { SelectUserOrGroup } from './SelectUserOrGroup';
 import { PayerSelectionForm, SplitExpenseForm } from './SplitTypeSection';
 import { UploadFile } from './UploadFile';
 import { UserInput } from './UserInput';
+import { isExpression } from '~/utils/expression';
 
 export const AddOrEditExpensePage: React.FC<{
   enableSendingInvites: boolean;
   expenseId?: string;
   bankConnectionEnabled: boolean;
-}> = ({ enableSendingInvites, expenseId, bankConnectionEnabled }) => {
+  recurrence?: { id: number; schedule: string };
+}> = ({ enableSendingInvites, expenseId, bankConnectionEnabled, recurrence }) => {
+  const [initialComment, setInitialComment] = React.useState('');
+  const [showInitialComment, setShowInitialComment] = React.useState(false);
   const showFriends = useAddExpenseStore((s) => s.showFriends);
   const amount = useAddExpenseStore((s) => s.amount);
   const isNegative = useAddExpenseStore((s) => s.isNegative);
@@ -82,9 +88,13 @@ export const AddOrEditExpensePage: React.FC<{
     setMultipleTransactions,
     setIsTransactionLoading,
     setSingleTransaction,
+    setCronExpression,
   } = useAddExpenseStore((s) => s.actions);
 
-  const addExpenseMutation = api.expense.addOrEditExpense.useMutation();
+  const apiUtils = api.useUtils();
+  const addExpenseMutation = api.expense.addOrEditExpense.useMutation({
+    onSuccess: () => apiUtils.expense.invalidate(),
+  });
   const cardsQuery = api.card.list.useQuery(
     { groupId: group?.id ?? null },
     {
@@ -92,7 +102,6 @@ export const AddOrEditExpensePage: React.FC<{
       refetchOnReconnect: false,
     },
   );
-  const apiUtils = api.useUtils();
   const { update } = useSession();
   const selectedPaymentSource = React.useMemo(
     () => cardsQuery.data?.find((card) => card.id === cardId),
@@ -214,12 +223,21 @@ export const AddOrEditExpensePage: React.FC<{
         return;
       }
 
-      setPreviousCurrency(currency);
+      if (isExpression(amtStr)) {
+        // The new currency has a different minor-unit scale; update the amount and splits from the expression.
+        const result = getCurrencyHelpersCached(newCurrency).evaluateExpressionInput(amtStr);
+        setAmountStr(result.strValue);
+        setAmount(result.bigIntValue);
+        setPreviousCurrency(null);
+      } else {
+        setPreviousCurrency(currency);
+      }
       setCurrency(newCurrency);
       clearOriginalExpense();
     },
     [
       amount,
+      amtStr,
       clearOriginalExpense,
       currency,
       defaultSettlementCurrency,
@@ -435,6 +453,10 @@ export const AddOrEditExpensePage: React.FC<{
       return;
     }
 
+    if (0n === amount) {
+      return;
+    }
+
     setMultipleTransactions([]);
     setIsTransactionLoading(false);
 
@@ -501,6 +523,7 @@ export const AddOrEditExpensePage: React.FC<{
         [
           {
             name: description,
+            initialComment: expenseId ? undefined : initialComment,
             currency: mutationCurrency,
             amount: convertedAmount,
             groupId: group?.id ?? null,
@@ -538,6 +561,8 @@ export const AddOrEditExpensePage: React.FC<{
                 if (transactionToAdd) {
                   setMultipleTransactions(allTransactions);
                   setSingleTransaction(transactionToAdd);
+                  setInitialComment('');
+                  setShowInitialComment(false);
                 }
                 return;
               } else {
@@ -559,14 +584,17 @@ export const AddOrEditExpensePage: React.FC<{
                   navPromise = async () => router.back();
                 }
 
-                navPromise().catch(console.error);
-                update((session: any) => ({
-                  ...session,
-                  user: {
-                    ...(session?.user ?? {}),
-                    currency: mutationCurrency,
-                  },
-                })).catch(console.error);
+                navPromise()
+                  .then(() =>
+                    update((session: any) => ({
+                      ...session,
+                      user: {
+                        ...(session?.user ?? {}),
+                        currency: mutationCurrency,
+                      },
+                    })),
+                  )
+                  .catch(console.error);
               }
             }
           },
@@ -574,13 +602,16 @@ export const AddOrEditExpensePage: React.FC<{
       );
     } catch (error) {
       console.error(error);
-      if (error instanceof Error) {
+      if (error instanceof TRPCClientError && error.data?.zodError) {
+        toast.error(t('errors.expense_invalid_input'));
+      } else if (error instanceof Error) {
         toast.error(error.message);
       } else {
         toast.error(t('errors.expense_submission_failed'));
       }
     }
   }, [
+    initialComment,
     description,
     currency,
     isNegative,
@@ -622,6 +653,8 @@ export const AddOrEditExpensePage: React.FC<{
   const clearTransaction = useCallback(() => {
     clearAddExpenseDraft();
     resetState();
+    setInitialComment('');
+    setShowInitialComment(false);
     setMultipleTransactions([]);
   }, [resetState, setMultipleTransactions]);
 
@@ -784,7 +817,7 @@ export const AddOrEditExpensePage: React.FC<{
         <SelectUserOrGroup enableSendingInvites={enableSendingInvites} />
       ) : (
         <>
-          <div className="mt-4 flex gap-2 sm:mt-10">
+          <div className="mt-4 grid grid-cols-[73px_minmax(0,1fr)] gap-2 sm:mt-10">
             <CategoryPicker category={category} onCategoryPick={setCategory} />
             <Input
               placeholder={t('expense_details.add_expense_details.description_placeholder')}
@@ -804,6 +837,7 @@ export const AddOrEditExpensePage: React.FC<{
               placeholder={t('expense_details.add_expense_details.amount_placeholder')}
               currency={topInputCurrency}
               strValue={topInputStrValue}
+              allowExpressions
               allowNegative
               hideSymbol
               onValueChange={onUpdateAmount}
@@ -830,6 +864,37 @@ export const AddOrEditExpensePage: React.FC<{
             onApplyRate={onApplyRate}
             preferredCurrencies={groupQuickCurrencies}
           />
+          {!expenseId && (
+            <div className="grid h-20 grid-cols-[73px_minmax(0,1fr)] items-start gap-2">
+              <button
+                type="button"
+                className="ring-offset-background flex h-10 w-full items-center justify-center rounded-md focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:outline-hidden"
+                aria-label={t('comments.initial_label')}
+                title={t('comments.initial_label')}
+                aria-expanded={showInitialComment}
+                aria-controls="initial-expense-comment"
+                onClick={() => setShowInitialComment(!showInitialComment)}
+              >
+                <MessageSquare
+                  className={cn(
+                    'size-6',
+                    showInitialComment || initialComment.trim() ? 'text-primary' : 'text-gray-300',
+                  )}
+                />
+              </button>
+              {showInitialComment && (
+                <MultilineInput
+                  id="initial-expense-comment"
+                  aria-label={t('comments.initial_label')}
+                  value={initialComment}
+                  onChange={(event) => setInitialComment(event.target.value)}
+                  maxLength={5000}
+                  placeholder={t('comments.initial_placeholder')}
+                  autoFocus
+                />
+              )}
+            </div>
+          )}
           <div className="h-[180px]">
             {hasAnyAmountEntered && '' !== description ? (
               <>
@@ -891,23 +956,37 @@ export const AddOrEditExpensePage: React.FC<{
               </>
             ) : null}
           </div>
-          <div className="flex items-center justify-evenly px-4 lg:px-0">
-            {!expenseId && (
-              <RecurrenceInput>
-                <Button variant="ghost" size="sm">
-                  <RefreshCcwDot
-                    className={cn(
-                      cronExpression && 'text-primary',
-                      (!topInputStrValue || !description) && 'invisible',
-                      'size-6',
-                    )}
-                  />
-                  <span className="sr-only">{t('recurrence.toggle_options')}</span>
-                </Button>
-              </RecurrenceInput>
-            )}
+          <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-4 lg:px-0">
+            <div className="justify-self-start">
+              {!expenseId && (
+                <RecurrenceInput>
+                  <Button variant="ghost" size="sm">
+                    <RefreshCcwDot
+                      className={cn(
+                        cronExpression && 'text-primary',
+                        (!topInputStrValue || !description) && 'invisible',
+                        'size-6',
+                      )}
+                    />
+                    <span className="sr-only">{t('recurrence.toggle_options')}</span>
+                  </Button>
+                </RecurrenceInput>
+              )}
+              {expenseId && recurrence && (
+                <EditRecurrenceDialog
+                  recurrenceId={recurrence.id}
+                  currentSchedule={cronExpression || recurrence.schedule}
+                  onScheduleChange={setCronExpression}
+                >
+                  <Button variant="ghost" size="sm">
+                    <RefreshCcwDot className="text-primary size-6" />
+                    <span className="sr-only">{t('recurrence.toggle_options')}</span>
+                  </Button>
+                </EditRecurrenceDialog>
+              )}
+            </div>
             <SponsorUs />
-            <div className="flex gap-2">
+            <div className="flex gap-2 justify-self-end">
               <AddBankTransactions bankConnectionEnabled={bankConnectionEnabled}>
                 <Button
                   variant="ghost"

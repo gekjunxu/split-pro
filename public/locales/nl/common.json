@@ -1,5 +1,27 @@
 {
   "account": {
+    "api_keys": {
+      "copy_now_notice": "Kopieer je sleutel nu — hij wordt niet meer getoond.",
+      "create": "Aanmaken",
+      "description": "Gebruik API-sleutels om toegang te krijgen tot de SplitPro API. Verstuur de sleutel als",
+      "docs_prefix": "De documentatie vind je op",
+      "empty": "Nog geen API-sleutels.",
+      "expires_hint": "Verloopt aan het einde van de dag in je lokale tijdzone.",
+      "expires_label": "Verloopt (optioneel)",
+      "expires_on": "verloopt {date}",
+      "last_used": "gebruikt {date}",
+      "messages": {
+        "copied": "Gekopieerd naar klembord",
+        "copy_failed": "Kopiëren mislukt",
+        "create_failed": "API-sleutel aanmaken mislukt",
+        "name_required": "Voer een naam voor de sleutel in",
+        "revoke_failed": "API-sleutel intrekken mislukt"
+      },
+      "name_label": "Naam van nieuwe sleutel",
+      "name_placeholder": "bijv. Actual Budget",
+      "never_used": "nooit gebruikt",
+      "title": "API-sleutels"
+    },
     "change_language": "Taal wijzigen",
     "change_language_details": {
       "messages": {
@@ -23,6 +45,13 @@
       "version": "Versie"
     },
     "default_balance_currency": "Standaard saldo munteenheid",
+    "deletion": {
+      "action": "Account verwijderen",
+      "confirm": "Account definitief verwijderen",
+      "description": "Dit kan niet ongedaan worden gemaakt. Je identiteit en inloggegevens worden verwijderd en je wordt op alle apparaten uitgelogd. Gedeelde uitgaven, notities, kasticketten, groepslidmaatschappen en openstaande saldo's blijven bestaan onder “Verwijderde gebruiker”. Persoonlijke gegevens in gedeelde inhoud blijven bewaard. Het eigenaarschap van groepen gaat waar mogelijk over naar een ander beschikbaar lid. Terugkerende uitgaven die je hebt aangemaakt, worden gestopt. Je kunt je SplitPro-gegevens downloaden via de accountpagina voordat je doorgaat.",
+      "error": "Je account kon niet worden verwijderd. Probeer het opnieuw.",
+      "title": "Je account verwijderen?"
+    },
     "download_app": "App downloaden",
     "download_app_details": {
       "download_as_pwa": "Je kan SplitPro downloaden naar je startscherm als PWA.",
@@ -69,6 +98,10 @@
     "star_on_github": "Volg ons op GitHub",
     "submit_feedback": "Feedback indienen",
     "submit_feedback_details": {
+      "messages": {
+        "submit_error": "Feedback verzenden mislukt",
+        "submit_success": "Feedback verzonden"
+      },
       "placeholder": "Vul jouw feedback in",
       "title": "Feedback indienen"
     },
@@ -93,19 +126,29 @@
     "leave": "Verlaten",
     "next": "Volgende",
     "reconnect": "Opnieuw verbinden",
+    "remind_later": "Herinner me later",
+    "retry": "Opnieuw proberen",
     "save": "Opslaan",
     "settle_up": "Vereffenen",
     "submit": "Indienen"
   },
+  "activity": {
+    "user_deleted_expense": "{actor, select, you {Je verwijderde {expense}} other {{user} verwijderde {expense}}}",
+    "user_paid_for_expense": "{user} betaalde {amount} voor {expense}",
+    "user_received_for_expense": "{user} ontving {amount} voor {expense}",
+    "you_paid_amount": "Je betaalde {amount}",
+    "you_paid_for_expense": "Je betaalde {amount} voor {expense}",
+    "you_received_amount": "Je ontving {amount}",
+    "you_received_for_expense": "Je ontving {amount} voor {expense}"
+  },
   "actors": {
     "all": "Alle",
+    "deleted_user": "Verwijderde gebruiker",
     "friends": "Vrienden",
     "groups": "Groepen",
-    "members": "Leden",
+    "other_users": "Andere gebruikers",
     "owner": "Eigenaar",
-    "you": "Jij",
-    "you_accusativus": "Jou",
-    "you_dativus": "Jou"
+    "you": "Jij"
   },
   "auth": {
     "continue_with": "Doorgaan met {provider}",
@@ -114,9 +157,21 @@
     "no_providers_instructions": "Configureer ten minste één authenticatieprovider om in te loggen. Zie de",
     "otp_sent": "We hebben een e-mail met de OTP verzonden. Controleer je inbox en klik op de link in de e-mail om in te loggen.",
     "send_magic_link": "Stuur magische link",
-    "sending": "Verzenden...",
+    "sending": "Verzenden…",
     "setup_instructions": "Docker installatie-instructies",
     "trouble_logging_in": "Problemen met inloggen? Neem contact op"
+  },
+  "balance_list": {
+    "gets": "{receiverRole, select, you {Je krijgt {amount} van {payer}} other {{receiver} krijgt {amount} van {payerRole, select, you {jou} other {{payer}}}}}",
+    "gets_amount": "{receiverRole, select, you {Je krijgt <amount/> van {payer}} other {{receiver} krijgt <amount/> van {payerRole, select, you {jou} other {{payer}}}}}",
+    "pays": "{payerRole, select, you {Je betaalt {amount} aan {receiver}} other {{payer} betaalt {amount} aan {receiverRole, select, you {jou} other {{receiver}}}}}",
+    "pays_amount": "{payerRole, select, you {Je betaalt <amount/> aan {receiver}} other {{payer} betaalt <amount/> aan {receiverRole, select, you {jou} other {{receiver}}}}}"
+  },
+  "balance_summary": {
+    "friend_owes_you": "{friend} is je {amount} verschuldigd",
+    "member_count": "{count, plural, =1 {# lid} other {# leden}}",
+    "more": "{count, plural, one {nog # saldo} other {nog # saldo's}}",
+    "you_owe_friend": "Je bent {friend} {amount} verschuldigd"
   },
   "balances": {
     "default_split": {
@@ -140,23 +195,43 @@
     "select_bank_provider": "Selecteer financiële instelling",
     "to_bank": "naar bank"
   },
+  "comments": {
+    "add": "Opmerking toevoegen",
+    "delete": "Verwijderen",
+    "delete_confirm": "Deze opmerking verwijderen?",
+    "edit": "Bewerken",
+    "edit_label": "Opmerking bewerken",
+    "error": "Opmerking opslaan mislukt",
+    "initial_label": "Notitie toevoegen (optioneel)",
+    "initial_placeholder": "Voeg details over deze uitgave toe…",
+    "placeholder": "Schrijf een opmerking…",
+    "post": "Opmerking plaatsen",
+    "title": "Opmerkingen"
+  },
   "currency_conversion": {
+    "amount_aria_label": "Hoeveelheid",
     "amount_to_receive": "Bedrag te ontvangen",
+    "converted_amount_aria_label": "Omgezette hoeveelheid",
     "description": "Converteer het bedrag naar een andere munteenheid.",
     "exchange_rate": "Wisselkoers",
-    "fetching_rate": "Wisselkoers ophalen...",
+    "fetching_rate": "Wisselkoers ophalen…",
     "rate": "Koers",
     "success_toast": "Valutaconversie succesvol ingesteld",
     "title": "Valutaconversie"
   },
   "errors": {
+    "add_member_failed": "Lid aan groep toevoegen mislukt",
     "currency_conversion_error": "Fout bij het instellen van de valutaconversie",
     "currency_conversion_failed": "Het omrekenen van valuta mislukt",
     "currency_conversion_malformed": "De gegevens voor de valutaconversie zijn onjuist",
     "email_invalid": "E-mailadres is ongeldig, probeer het inlogproces opnieuw.",
     "email_required": "E-mailadres is vereist",
+    "expense_deletion_failed": "Er is een onverwachte fout opgetreden bij het verwijderen van de uitgave.",
+    "expense_invalid_input": "Controleer de gegevens van de uitgave en probeer het opnieuw.",
+    "expense_submission_failed": "Er is een onverwachte fout opgetreden bij het opslaan van de uitgave.",
     "feedback_min_length": "Feedback moet ten minste 10 tekens hebben",
     "feedback_required": "Feedback is vereist",
+    "friend_deletion_failed": "Vriend verwijderen mislukt",
     "group_balances_malformed": "De gegevens van de groepssaldo's zijn onjuist. Meld dit als een probleem of probeer de berekening opnieuw uit te voeren.",
     "group_name_update_failed": "Fout bij het bijwerken van de groepsnaam",
     "image_compression_failed": "Afbeeldingscompressie mislukt, origineel bestand wordt geüpload",
@@ -164,11 +239,14 @@
     "invalid_cron_expression": "Ongeldige cron-uitdrukking",
     "invalid_currency_code": "Ongeldige valutacode {code}",
     "invalid_split": "Bepaal wie deze kosten moet betalen voordat je het opslaat.",
+    "invite_email_failed": "Uitnodigingsmail versturen mislukt. Controleer de SMTP-configuratie.",
     "language_change_failed": "Fout bij taalwijziging",
     "less_than": "Bestand moet minder dan {size} MB zijn",
     "name_required": "Naam is vereist",
     "no_providers": "Fout bij het ophalen van authenticatieproviders. Controleer de backend-logbestanden.",
     "notification_not_supported": "Notificaties worden niet ondersteund",
+    "notification_request_failed": "Fout bij het aanvragen van toestemming voor notificaties",
+    "notification_subscribe_failed": "Aanmelden voor notificaties niet mogelijk",
     "otp_invalid": "Ongeldige OTP",
     "otp_required": "OTP is vereist",
     "recurrence_delete_failed": "Het verwijderen van de terugkerende betaling is mislukt",
@@ -177,6 +255,7 @@
     "saving_expense": "Fout tijdens het opslaan van de uitgave",
     "setting_update_failed": "Instelling bijwerken mislukt",
     "signin_error": "Een fout deed zich voor bij het inloggen: {error}",
+    "signin_failed": "Inloggen mislukt. Probeer het opnieuw.",
     "signup_disabled": "Het registreren van nieuwe accounts is uitgeschakeld op deze instantie",
     "something_went_wrong": "Er is iets misgegaan",
     "subscribe_error": "Aanmelden voor meldingen niet mogelijk",
@@ -194,6 +273,7 @@
       "pick_a_date": "Kies een datum",
       "select_user_or_group": {
         "add_to_split_pro": "Toevoegen aan SplitPro",
+        "empty_image_alt": "Geen gebruikers gevonden",
         "note": "Info: uitnodigingen versturen is voorlopig uitgeschakeld omwille van spam",
         "only_one_group_time": "Je kunt maar één groep tegelijk hebben",
         "send_invite": "Uitnodiging naar gebruiker versturen",
@@ -207,6 +287,7 @@
           "you_owe": "Je bent {payer} geld verschuldigd"
         },
         "split_equally": "gelijk verdelen",
+        "split_equally_with_count": "gelijk verdeeld over {count, plural, one {# persoon} other {# personen}}",
         "split_unequally": "ongelijk verdelen",
         "types": {
           "adjustment": {
@@ -247,9 +328,10 @@
     },
     "already_added": "Al toegevoegd",
     "balance_list": {
-      "are_settled_up": "zijn verrekend",
-      "is_settled_up": "is verrekend",
-      "press_balance_info": "Klik op de individuele balans om de afrekening te starten"
+      "lent_amount": "{actor, select, you {Je hebt <amount/> uitgeleend} other {<person/> heeft <amount/> uitgeleend}}",
+      "owes_amount": "{actor, select, you {Je bent <amount/> verschuldigd} other {<person/> is <amount/> verschuldigd}}",
+      "press_balance_info": "Klik op de individuele balans om de afrekening te starten",
+      "settled": "{actor, select, you {Je bent vereffend} other {{person} is vereffend}}"
     },
     "bank_transactions": "Banktransacties",
     "clear": "Wissen",
@@ -257,6 +339,7 @@
       "text": "Deze actie kan niet ongedaan worden gemaakt. De uitgave wordt definitief verwijderd.",
       "title": "Ben je absoluut zeker?"
     },
+    "empty_state_image_alt": "Geen uitgaven",
     "multiple_transactions": {
       "add_all": "Alles toevoegen",
       "add_one_by_one": "Één per één toevoegen",
@@ -265,9 +348,41 @@
     },
     "no_transactions_yet": "Nog geen transacties",
     "pending": "In behandeling",
+    "receipt": {
+      "image_alt": "Kasticket van de uitgave",
+      "thumbnail_alt": "Miniatuur van het kasticket",
+      "title": "Kasticket van de uitgave"
+    },
     "submit_all": "Alles indienen",
     "title": "Uitgave toevoegen",
     "title_mobile": "Toevoegen"
+  },
+  "expense_list": {
+    "conversion_for_users": "Valutaconversie voor {payerRole, select, you {jou} other {{payer}}} en {receiverRole, select, you {jou} other {{receiver}}}",
+    "future_expense": "Toekomstige uitgave — nog niet meegerekend in de saldo's",
+    "settlement": "{payerRole, select, you {Je betaalde {amount} aan {receiver}} other {{receiverRole, select, you {{payer} betaalde jou {amount}} other {{payer} betaalde {amount} aan {receiver}}}}}",
+    "upcoming_expenses": "Aankomende uitgaven",
+    "user_paid": "{actor, select, you {Je betaalde {amount}} other {{user} betaalde {amount}}}",
+    "user_received": "{actor, select, you {Je ontving {amount}} other {{user} ontving {amount}}}"
+  },
+  "expense_metadata": {
+    "added_by": "{actor, select, you {Toegevoegd door jou op {date}} other {Toegevoegd door {user} op {date}}}",
+    "deleted_by": "{actor, select, you {Verwijderd door jou op {date}} other {Verwijderd door {user} op {date}}}",
+    "edited_by": "{actor, select, you {Aangepast door jou op {date}} other {Aangepast door {user} op {date}}}"
+  },
+  "expense_participant": {
+    "gets": "{actor, select, you {<person/> krijgt <amount/>} other {<person/> krijgt <amount/>}}",
+    "owes": "{actor, select, you {<person/> bent <amount/> verschuldigd} other {<person/> is <amount/> verschuldigd}}",
+    "owes_and_gets": "{actor, select, you {<person/> bent <share/> verschuldigd en krijgt <amount/> terug} other {<person/> is <share/> verschuldigd en krijgt <amount/> terug}}",
+    "paid": "{actor, select, you {<person/> betaalde <amount/>} other {<person/> betaalde <amount/>}}",
+    "received": "{actor, select, you {<person/> ontving <amount/>} other {<person/> ontving <amount/>}}"
+  },
+  "friend": {
+    "delete_confirmation": {
+      "description": "Wil je echt doorgaan?",
+      "outstanding_balance": "Je kunt geen vriend verwijderen met openstaande saldo's. Vereffen eerst.",
+      "title": "Ben je absoluut zeker?"
+    }
   },
   "group_details": {
     "add_members": "Leden toevoegen",
@@ -318,6 +433,9 @@
     },
     "group_statistics": {
       "first_expense": "Eerste uitgave",
+      "paid": "Betaald",
+      "per_person": "Uitgaven per persoon",
+      "share": "Aandeel in de kosten",
       "title": "Groepsstatistieken",
       "total_expenses": "Totale uitgaven"
     },
@@ -343,6 +461,7 @@
       "invite_link": "Uitnodigingslink",
       "no_members": "Nog geen leden in de groep."
     },
+    "share_invite_link": "Uitnodigingslink delen",
     "tabs": {
       "balances": "Saldo's",
       "expenses": "Uitgaven"
@@ -368,6 +487,18 @@
     "groups": "Groepen",
     "recurring": "Terugkerend"
   },
+  "notifications": {
+    "enable_description": "Mis geen belangrijke gebeurtenissen. Schrijf je in om notificaties te ontvangen wanneer uitgaven worden toegevoegd of bijgewerkt.",
+    "enable_title": "Notificaties inschakelen",
+    "permission_granted": "Je zal vanaf nu notificaties ontvangen",
+    "subscribe": "Inschrijven"
+  },
+  "pagination": {
+    "error": "Uitgaven laden mislukt. Probeer het opnieuw.",
+    "load_more": "Meer laden",
+    "loading": "Uitgaven laden",
+    "retry": "Opnieuw proberen"
+  },
   "recurrence": {
     "cron_expression": "Cron-uitdrukking",
     "days_of_month": "Dagen van de maand",
@@ -381,10 +512,14 @@
     "edit_description": "Dit zal de planning voor toekomstige uitgaven veranderen. Bestaande uitgaven blijven ongewijzigd.",
     "edit_title": "Herhaling bewerken",
     "empty": "Nog geen terugkerende uitgaven",
+    "execution_time_loading": "Uitvoeringstijd laden…",
+    "execution_time_unavailable": "Uitvoeringstijd is niet beschikbaar.",
     "expense_for_the_amount_of": "Uitgave {name} voor het bedrag van {amount} {currency}",
+    "instance_schedule": "Planning: {schedule} ({timeZone}).",
     "last_day": "Laatste dag",
     "months": "Maanden",
     "never": "Geen planning ingesteld",
+    "next_local_run": "Volgende geplande uitvoering: {date} ({timeZone}, jouw tijdzone).",
     "recurring": "Terugkerend",
     "schedule_type": {
       "custom": "Aangepast",
@@ -398,49 +533,80 @@
     "template_edit_warning": "Dit is een sjabloon voor terugkerende uitgaven. Wijzigingen worden toegepast op alle toekomstige terugkerende uitgaven.",
     "time_of_day": "Tijdstip",
     "title": "Herhaling",
+    "toggle_options": "Opties voor terugkerende uitgave tonen/verbergen",
     "view_recurring_page": "Terugkerende uitgaven bekijken"
   },
+  "settlement": {
+    "amount": "Bedrag",
+    "convert_needs_balance": "Kies een openstaand saldo om het om te zetten naar een andere munteenheid.",
+    "from": "Van",
+    "mode_convert": "Omzetten",
+    "mode_settle": "Vereffenen",
+    "no_group": "Geen groep",
+    "no_open_balances": "Er is niets verschuldigd tussen hen. Elk bedrag dat je vastlegt wordt een nieuw saldo.",
+    "open_balances": "Openstaande saldo's",
+    "overpay_hint": "{receiverRole, select, you {Je bent hierna {payerRole, select, you {jezelf} other {{payer}}} <amount/> verschuldigd} other {{receiver} is hierna {payerRole, select, you {jou} other {{payer}}} <amount/> verschuldigd}}",
+    "record_in": "Vastleggen in",
+    "select_person": "Selecteren",
+    "swap": "Richting omwisselen",
+    "to": "Aan"
+  },
   "ui": {
-    "added_by": "Toegevoegd door",
     "and": "en",
-    "balance": "saldo",
-    "balances": "saldo's",
+    "clear_search": "Zoekopdracht wissen",
     "delete": "Verwijderen",
-    "deleted_by": "Verwijderd door",
-    "edited_by": "Aangepast door",
     "expense": {
-      "for": "voor",
+      "fetch_rate_date": "Datum van wisselkoers",
       "from": "van",
       "paid_by": "Betaald door",
-      "received_by": "Ontvangen door",
-      "to": "aan",
-      "user": {
-        "deleted": "verwijderde",
-        "get": "krijgt",
-        "lent": "heeft geleend",
-        "owe": "is verschuldigd",
-        "paid": "betaalde",
-        "pay": "betaalt",
-        "received": "ontving"
+      "payer": {
+        "current_user": "Jij"
       },
-      "you": {
-        "deleted": "verwijderde",
-        "get": "krijgt",
-        "lent": "hebt geleend",
-        "owe": "bent verschuldigd",
-        "paid": "betaald",
-        "pay": "betaalt",
-        "received": "ontving"
-      }
+      "received_by": "Ontvangen door",
+      "recipient": {
+        "current_user": "Jou"
+      },
+      "statements": {
+        "user_pays_user": "{payer} betaalt {receiver}",
+        "user_pays_you": "{user} betaalt jou",
+        "you_lent": "Je hebt uitgeleend",
+        "you_lent_amount": "Je hebt {amount} uitgeleend",
+        "you_owe": "Je bent verschuldigd",
+        "you_owe_amount": "Je bent {amount} verschuldigd",
+        "you_pay_user": "Je betaalt {user}"
+      },
+      "to": "aan"
     },
     "expense_details": "Uitgavedetails",
+    "group_people_list_empty": {
+      "all_added": "Al je opgeslagen contacten zitten al in deze groep",
+      "no_contacts": "Geen opgeslagen contacten om te tonen",
+      "no_matches": "Geen beschikbare contacten komen overeen met je zoekopdracht"
+    },
     "in_group": "In groep",
+    "invitation": {
+      "adding": "Toevoegen…",
+      "disabled_help": "Uitnodigingsmails zijn uitgeschakeld op deze server. Je kunt nog steeds iemand toevoegen via e-mail.",
+      "draft_help": "Een deelnemer toevoegen slaat de uitgave niet op. Sla bij het bewerken ook de uitgave zelf op.",
+      "email_help": "Naar het e-mailadres dat je invoert sturen we alleen een link naar SplitPro als het nog niet is geverifieerd. Hiermee wordt de persoon niet ingelogd.",
+      "expense_partial_success": "Toegevoegd aan de conceptuitgave, maar de uitnodigingsmail kon niet worden verstuurd.",
+      "group_partial_success": "Toegevoegd aan de groep, maar de uitnodigingsmail kon niet worden verstuurd.",
+      "no_email_help": "Er wordt geen uitnodigingsmail verstuurd. Gebruikers die zich nog niet hebben geregistreerd, kunnen later inloggen met dit e-mailadres.",
+      "send_email": "Uitnodiging per e-mail versturen"
+    },
     "no_activity": "Nog geen activiteit",
     "not_involved": "Niet betrokken",
     "not_set": "Niet ingesteld",
     "on": "op",
     "or": "of",
     "outstanding_balances": "Openstaande saldo's",
+    "people_list_empty": {
+      "all_added": "Al je opgeslagen contacten zitten al in deze groep",
+      "no_contacts": "Geen opgeslagen contacten of groepen om te tonen",
+      "no_matches": "Geen beschikbare contacten of groepen komen overeen met je zoekopdracht"
+    },
+    "people_list_load_error": "Contacten laden mislukt. Probeer het opnieuw.",
+    "search_expenses_placeholder": "Uitgaven zoeken",
     "select_balance": "Saldo selecteren",
     "select_currency": "Selecteer munteenheid",
     "settle_up_name": "Vereffenen",
@@ -449,6 +615,7 @@
     "share_text": "Bekijk SplitPro. Het is een gratis open source alternatief voor Splitwise",
     "show_all_currencies": "Alle munteenheden tonen",
     "today": "Vandaag",
-    "total_balance": "Totaal saldo"
+    "total_balance": "Totaal saldo",
+    "transfer": "{senderRole, select, you {Je betaalt {receiver}} other {{receiverRole, select, you {{sender} betaalt jou} other {{sender} betaalt {receiver}}}}}"
   }
 }

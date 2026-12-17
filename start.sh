@@ -48,5 +48,5 @@ echo "Applying database migrations"
 
 echo "Starting web server"
 
-node server.js
+exec node server.js
 

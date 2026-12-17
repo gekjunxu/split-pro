@@ -1,5 +1,27 @@
 {
   "account": {
+    "api_keys": {
+      "copy_now_notice": "Salin kunci Anda sekarang — kunci ini tidak akan ditampilkan lagi.",
+      "create": "Buat",
+      "description": "Gunakan kunci API untuk mengakses API SplitPro. Kirim kunci sebagai",
+      "docs_prefix": "Dokumentasi tersedia di",
+      "empty": "Belum ada kunci API.",
+      "expires_hint": "Kedaluwarsa pada akhir hari menurut zona waktu lokal Anda.",
+      "expires_label": "Kedaluwarsa (opsional)",
+      "expires_on": "kedaluwarsa {date}",
+      "last_used": "digunakan {date}",
+      "messages": {
+        "copied": "Disalin ke papan klip",
+        "copy_failed": "Gagal menyalin",
+        "create_failed": "Gagal membuat kunci API",
+        "name_required": "Masukkan nama untuk kunci",
+        "revoke_failed": "Gagal mencabut kunci API"
+      },
+      "name_label": "Nama kunci baru",
+      "name_placeholder": "mis. Actual Budget",
+      "never_used": "belum pernah digunakan",
+      "title": "Kunci API"
+    },
     "change_language": "Ubah bahasa",
     "change_language_details": {
       "messages": {
@@ -23,6 +45,13 @@
       "version": "Versi"
     },
     "default_balance_currency": "Mata uang saldo bawaan",
+    "deletion": {
+      "action": "Hapus akun",
+      "confirm": "Hapus akun secara permanen",
+      "description": "Tindakan ini tidak dapat dibatalkan. Identitas dan detail masuk Anda akan dihapus, dan Anda akan keluar dari semua perangkat. Pengeluaran bersama, catatan, struk, keanggotaan kelompok, dan saldo yang belum lunas akan tetap ada atas nama “Pengguna terhapus”. Informasi pribadi yang tertulis dalam konten bersama akan tetap ada. Kepemilikan kelompok akan dialihkan ke anggota lain yang tersedia jika memungkinkan. Pengeluaran berulang yang Anda buat akan dihentikan. Anda dapat mengunduh data SplitPro dari halaman akun sebelum melanjutkan.",
+      "error": "Tidak dapat menghapus akun Anda. Silakan coba lagi.",
+      "title": "Hapus akun Anda?"
+    },
     "download_app": "Unduh aplikasi",
     "download_app_details": {
       "download_as_pwa": "Anda dapat mengunduh SplitPro sebagai PWA ke layar utama Anda.",
@@ -69,6 +98,10 @@
     "star_on_github": "Beri kami star di GitHub",
     "submit_feedback": "Kirim masukan",
     "submit_feedback_details": {
+      "messages": {
+        "submit_error": "Gagal mengirim masukan",
+        "submit_success": "Masukan terkirim"
+      },
       "placeholder": "Masukkan masukan Anda",
       "title": "Kirim masukan"
     },
@@ -93,19 +126,29 @@
     "leave": "Keluar",
     "next": "Lanjut",
     "reconnect": "Hubungkan ulang",
+    "remind_later": "Ingatkan saya nanti",
+    "retry": "Coba lagi",
     "save": "Simpan",
     "settle_up": "Lunasi",
     "submit": "Kirim"
   },
+  "activity": {
+    "user_deleted_expense": "{actor, select, you {Anda menghapus {expense}} other {{user} menghapus {expense}}}",
+    "user_paid_for_expense": "{user} membayar {amount} untuk {expense}",
+    "user_received_for_expense": "{user} menerima {amount} untuk {expense}",
+    "you_paid_amount": "Anda membayar {amount}",
+    "you_paid_for_expense": "Anda membayar {amount} untuk {expense}",
+    "you_received_amount": "Anda menerima {amount}",
+    "you_received_for_expense": "Anda menerima {amount} untuk {expense}"
+  },
   "actors": {
     "all": "Semua",
+    "deleted_user": "Pengguna terhapus",
     "friends": "Teman",
     "groups": "Kelompok",
-    "members": "Anggota",
+    "other_users": "Pengguna lain",
     "owner": "Pemilik",
-    "you": "Anda",
-    "you_accusativus": "Anda",
-    "you_dativus": "Anda"
+    "you": "Anda"
   },
   "auth": {
     "continue_with": "Lanjutkan dengan {provider}",
@@ -114,9 +157,21 @@
     "no_providers_instructions": "Harap konfigurasikan setidaknya satu penyedia autentikasi untuk masuk. Lihat",
     "otp_sent": "Kami telah mengirimkan email berisi OTP. Harap periksa kotak masuk Anda dan klik tautan di dalam email untuk masuk.",
     "send_magic_link": "Kirim magic link",
-    "sending": "Mengirim...",
+    "sending": "Mengirim…",
     "setup_instructions": "Petunjuk penyiapan Docker",
     "trouble_logging_in": "Kendala saat masuk? Hubungi"
+  },
+  "balance_list": {
+    "gets": "{receiverRole, select, you {Anda mendapat {amount} dari {payer}} other {{receiver} mendapat {amount} dari {payerRole, select, you {Anda} other {{payer}}}}}",
+    "gets_amount": "{receiverRole, select, you {Anda mendapat <amount/> dari {payer}} other {{receiver} mendapat <amount/> dari {payerRole, select, you {Anda} other {{payer}}}}}",
+    "pays": "{payerRole, select, you {Anda membayar {amount} kepada {receiver}} other {{payer} membayar {amount} kepada {receiverRole, select, you {Anda} other {{receiver}}}}}",
+    "pays_amount": "{payerRole, select, you {Anda membayar <amount/> kepada {receiver}} other {{payer} membayar <amount/> kepada {receiverRole, select, you {Anda} other {{receiver}}}}}"
+  },
+  "balance_summary": {
+    "friend_owes_you": "{friend} berutang {amount} kepada Anda",
+    "member_count": "{count, plural, other {# anggota}}",
+    "more": "{count, plural, other {# saldo lainnya}}",
+    "you_owe_friend": "Anda berutang {amount} kepada {friend}"
   },
   "balances": {
     "default_split": {
@@ -140,34 +195,58 @@
     "select_bank_provider": "Pilih penyedia bank",
     "to_bank": "ke bank"
   },
+  "comments": {
+    "add": "Tambah komentar",
+    "delete": "Hapus",
+    "delete_confirm": "Hapus komentar ini?",
+    "edit": "Edit",
+    "edit_label": "Edit komentar",
+    "error": "Tidak dapat menyimpan komentar",
+    "initial_label": "Tambahkan catatan (opsional)",
+    "initial_placeholder": "Tambahkan detail tentang pengeluaran ini…",
+    "placeholder": "Tulis komentar…",
+    "post": "Kirim komentar",
+    "title": "Komentar"
+  },
   "currency_conversion": {
+    "amount_aria_label": "Jumlah",
     "amount_to_receive": "Jumlah yang diterima",
+    "converted_amount_aria_label": "Jumlah terkonversi",
     "description": "Konversikan jumlah tersebut ke mata uang yang berbeda.",
     "exchange_rate": "Nilai tukar",
-    "fetching_rate": "Mengambil nilai tukar...",
+    "fetching_rate": "Mengambil nilai tukar…",
     "rate": "Nilai tukar",
     "success_toast": "Konversi mata uang berhasil diatur",
     "title": "Konversi mata uang"
   },
   "errors": {
+    "add_member_failed": "Gagal menambahkan anggota ke kelompok",
     "currency_conversion_error": "Gagal saat mengatur konversi mata uang",
     "currency_conversion_failed": "Gagal mengonversi mata uang",
     "currency_conversion_malformed": "Data konversi mata uang cacat/rusak",
     "email_invalid": "Email tidak valid, silakan coba alur masuk kembali.",
     "email_required": "Email wajib diisi",
+    "expense_deletion_failed": "Terjadi kesalahan tak terduga saat menghapus pengeluaran.",
+    "expense_invalid_input": "Periksa detail pengeluaran lalu coba lagi.",
+    "expense_submission_failed": "Terjadi kesalahan tak terduga saat mengirim pengeluaran.",
     "feedback_min_length": "Masukan harus terdiri dari minimal 10 karakter",
     "feedback_required": "Masukan wajib diisi",
+    "friend_deletion_failed": "Gagal menghapus teman",
     "group_balances_malformed": "Data saldo kelompok cacat/rusak, silakan laporkan masalah atau coba hitung ulang.",
     "group_name_update_failed": "Gagal memperbarui nama kelompok",
     "image_compression_failed": "Kompresi gambar gagal, mencoba mengunggah berkas asli",
     "import_failed": "Gagal mengimpor berkas",
     "invalid_cron_expression": "Ekspresi cron tidak valid",
     "invalid_currency_code": "Kode mata uang tidak valid {code}",
+    "invalid_split": "Sesuaikan siapa yang berutang pada pengeluaran ini sebelum menyimpan.",
+    "invite_email_failed": "Gagal mengirim email undangan. Periksa konfigurasi SMTP.",
     "language_change_failed": "Gagal mengubah bahasa",
     "less_than": "Ukuran berkas harus kurang dari {size}MB",
     "name_required": "Nama wajib diisi",
     "no_providers": "Gagal saat mengambil penyedia autentikasi. Harap periksa log backend.",
     "notification_not_supported": "Notifikasi tidak didukung",
+    "notification_request_failed": "Gagal meminta izin notifikasi",
+    "notification_subscribe_failed": "Tidak dapat berlangganan notifikasi",
     "otp_invalid": "OTP tidak valid",
     "otp_required": "OTP wajib diisi",
     "recurrence_delete_failed": "Gagal menghapus pengulangan",
@@ -176,6 +255,7 @@
     "saving_expense": "Gagal saat menyimpan pengeluaran",
     "setting_update_failed": "Gagal memperbarui pengaturan",
     "signin_error": "Terjadi kesalahan saat masuk: {error}",
+    "signin_failed": "Gagal masuk. Silakan coba lagi.",
     "signup_disabled": "Pendaftaran akun baru dinonaktifkan pada instansi ini",
     "something_went_wrong": "Ada yang salah",
     "subscribe_error": "Tidak dapat berlangganan notifikasi",
@@ -193,13 +273,21 @@
       "pick_a_date": "Pilih tanggal",
       "select_user_or_group": {
         "add_to_split_pro": "Tambahkan ke Split Pro",
+        "empty_image_alt": "Tidak ada pengguna ditemukan",
         "note": "Catatan: pengiriman undangan dinonaktifkan untuk saat ini karena spam",
         "only_one_group_time": "Anda hanya dapat memiliki satu kelompok dalam satu waktu",
         "send_invite": "Kirim undangan ke pengguna",
         "warning": "Peringatan: Jangan gunakan kirim undangan jika email tidak valid. Gunakan tambahkan ke Split Pro sebagai gantinya. Akun Anda akan diblokir jika fitur ini disalahgunakan"
       },
       "split_type_section": {
+        "direction": {
+          "no_money_flow": "Tidak ada orang lain yang berutang",
+          "owes_payer": "{debtor} berutang kepada {payer}",
+          "owes_you": "{debtor} berutang kepada Anda",
+          "you_owe": "Anda berutang kepada {payer}"
+        },
         "split_equally": "bagi rata",
+        "split_equally_with_count": "dibagi rata untuk {count, plural, other {# orang}}",
         "split_unequally": "bagi tidak sama rata",
         "types": {
           "adjustment": {
@@ -240,9 +328,10 @@
     },
     "already_added": "Sudah ditambahkan",
     "balance_list": {
-      "are_settled_up": "sudah lunas",
-      "is_settled_up": "sudah lunas",
-      "press_balance_info": "Tekan pada saldo individu untuk memulai pelunasan"
+      "lent_amount": "{actor, select, you {Anda meminjamkan <amount/>} other {<person/> meminjamkan <amount/>}}",
+      "owes_amount": "{actor, select, you {Anda berutang <amount/>} other {<person/> berutang <amount/>}}",
+      "press_balance_info": "Tekan pada saldo individu untuk memulai pelunasan",
+      "settled": "{actor, select, you {Anda sudah lunas} other {{person} sudah lunas}}"
     },
     "bank_transactions": "Transaksi bank",
     "clear": "Bersihkan",
@@ -250,6 +339,7 @@
       "text": "Tindakan ini tidak dapat dibatalkan. Ini akan menghapus pengeluaran Anda secara permanen.",
       "title": "Apakah Anda benar-benar yakin?"
     },
+    "empty_state_image_alt": "Tidak ada pengeluaran",
     "multiple_transactions": {
       "add_all": "Tambah semua",
       "add_one_by_one": "Tambah satu per satu",
@@ -258,9 +348,41 @@
     },
     "no_transactions_yet": "Belum ada transaksi",
     "pending": "Pending",
+    "receipt": {
+      "image_alt": "Struk pengeluaran",
+      "thumbnail_alt": "Gambar mini struk pengeluaran",
+      "title": "Struk pengeluaran"
+    },
     "submit_all": "Kirim semua",
     "title": "Tambah pengeluaran",
     "title_mobile": "Tambah"
+  },
+  "expense_list": {
+    "conversion_for_users": "Konversi mata uang untuk {payerRole, select, you {Anda} other {{payer}}} dan {receiverRole, select, you {Anda} other {{receiver}}}",
+    "future_expense": "Pengeluaran mendatang — belum termasuk dalam saldo",
+    "settlement": "{payerRole, select, you {Anda membayar {amount} kepada {receiver}} other {{receiverRole, select, you {{payer} membayar Anda {amount}} other {{payer} membayar {amount} kepada {receiver}}}}}",
+    "upcoming_expenses": "Pengeluaran mendatang",
+    "user_paid": "{actor, select, you {Anda membayar {amount}} other {{user} membayar {amount}}}",
+    "user_received": "{actor, select, you {Anda menerima {amount}} other {{user} menerima {amount}}}"
+  },
+  "expense_metadata": {
+    "added_by": "{actor, select, you {Ditambahkan oleh Anda pada {date}} other {Ditambahkan oleh {user} pada {date}}}",
+    "deleted_by": "{actor, select, you {Dihapus oleh Anda pada {date}} other {Dihapus oleh {user} pada {date}}}",
+    "edited_by": "{actor, select, you {Diedit oleh Anda pada {date}} other {Diedit oleh {user} pada {date}}}"
+  },
+  "expense_participant": {
+    "gets": "{actor, select, you {<person/> mendapat <amount/>} other {<person/> mendapat <amount/>}}",
+    "owes": "{actor, select, you {<person/> berutang <amount/>} other {<person/> berutang <amount/>}}",
+    "owes_and_gets": "{actor, select, you {<person/> berutang <share/> dan mendapat kembali <amount/>} other {<person/> berutang <share/> dan mendapat kembali <amount/>}}",
+    "paid": "{actor, select, you {<person/> membayar <amount/>} other {<person/> membayar <amount/>}}",
+    "received": "{actor, select, you {<person/> menerima <amount/>} other {<person/> menerima <amount/>}}"
+  },
+  "friend": {
+    "delete_confirmation": {
+      "description": "Apakah Anda yakin ingin melanjutkan?",
+      "outstanding_balance": "Anda tidak dapat menghapus teman yang masih memiliki saldo belum lunas. Lunasi terlebih dahulu.",
+      "title": "Apakah Anda benar-benar yakin?"
+    }
   },
   "group_details": {
     "add_members": "Tambah anggota",
@@ -311,6 +433,9 @@
     },
     "group_statistics": {
       "first_expense": "Pengeluaran pertama",
+      "paid": "Dibayar",
+      "per_person": "Pengeluaran per orang",
+      "share": "Porsi biaya",
       "title": "Statistik kelompok",
       "total_expenses": "Total pengeluaran"
     },
@@ -336,6 +461,7 @@
       "invite_link": "Tautan undangan",
       "no_members": "Belum ada anggota di kelompok ini."
     },
+    "share_invite_link": "Bagikan tautan undangan",
     "tabs": {
       "balances": "Saldo",
       "expenses": "Pengeluaran"
@@ -361,6 +487,18 @@
     "groups": "Kelompok",
     "recurring": "Berulang"
   },
+  "notifications": {
+    "enable_description": "Jangan lewatkan kejadian penting. Berlangganan untuk menerima notifikasi saat pengeluaran ditambahkan atau diperbarui.",
+    "enable_title": "Aktifkan notifikasi",
+    "permission_granted": "Anda akan menerima notifikasi sekarang",
+    "subscribe": "Berlangganan"
+  },
+  "pagination": {
+    "error": "Tidak dapat memuat pengeluaran. Silakan coba lagi.",
+    "load_more": "Muat lebih banyak",
+    "loading": "Memuat pengeluaran",
+    "retry": "Coba lagi"
+  },
   "recurrence": {
     "cron_expression": "Ekspresi Cron",
     "days_of_month": "Hari dalam Sebulan",
@@ -374,10 +512,14 @@
     "edit_description": "Ini akan mengubah jadwal untuk pengeluaran di masa mendatang. Pengeluaran yang ada tidak akan diubah.",
     "edit_title": "Edit Pengulangan",
     "empty": "Belum ada pengeluaran berulang",
+    "execution_time_loading": "Memuat waktu eksekusi…",
+    "execution_time_unavailable": "Waktu eksekusi tidak tersedia.",
     "expense_for_the_amount_of": "Pengeluaran {name} sebesar {amount} {currency}",
+    "instance_schedule": "Jadwal: {schedule} ({timeZone}).",
     "last_day": "Hari terakhir",
     "months": "Bulan",
     "never": "Tidak ada jadwal yang dikonfigurasi",
+    "next_local_run": "Jadwal berikutnya: {date} ({timeZone}, zona waktu Anda).",
     "recurring": "Berulang",
     "schedule_type": {
       "custom": "Kustom",
@@ -391,49 +533,80 @@
     "template_edit_warning": "Ini adalah templat pengeluaran berulang. Perubahan akan berlaku untuk semua pengeluaran berulang di masa mendatang.",
     "time_of_day": "Waktu Hari",
     "title": "Pengulangan",
+    "toggle_options": "Tampilkan/sembunyikan opsi pengeluaran berulang",
     "view_recurring_page": "Lihat halaman Berulang"
   },
+  "settlement": {
+    "amount": "Jumlah",
+    "convert_needs_balance": "Pilih saldo yang belum lunas untuk dikonversi ke mata uang lain.",
+    "from": "Dari",
+    "mode_convert": "Konversi",
+    "mode_settle": "Lunasi",
+    "no_group": "Tanpa kelompok",
+    "no_open_balances": "Tidak ada yang berutang di antara mereka. Jumlah apa pun yang Anda catat akan menjadi saldo baru.",
+    "open_balances": "Saldo belum lunas",
+    "overpay_hint": "{receiverRole, select, you {Anda akan berutang <amount/> kepada {payerRole, select, you {diri sendiri} other {{payer}}} setelah ini} other {{receiver} akan berutang <amount/> kepada {payerRole, select, you {Anda} other {{payer}}} setelah ini}}",
+    "record_in": "Catat di",
+    "select_person": "Pilih",
+    "swap": "Tukar arah",
+    "to": "Ke"
+  },
   "ui": {
-    "added_by": "Ditambahkan oleh",
     "and": "dan",
-    "balance": "saldo",
-    "balances": "saldo",
+    "clear_search": "Hapus pencarian",
     "delete": "Hapus",
-    "deleted_by": "Dihapus oleh",
-    "edited_by": "Diedit oleh",
     "expense": {
-      "for": "untuk",
+      "fetch_rate_date": "Tanggal kurs",
       "from": "dari",
       "paid_by": "Dibayar oleh",
-      "received_by": "Diterima oleh",
-      "to": "kepada",
-      "user": {
-        "deleted": "dihapus",
-        "get": "mendapatkan",
-        "lent": "meminjamkan",
-        "owe": "berutang",
-        "paid": "membayar",
-        "pay": "membayar",
-        "received": "menerima"
+      "payer": {
+        "current_user": "Anda"
       },
-      "you": {
-        "deleted": "dihapus",
-        "get": "mendapatkan",
-        "lent": "meminjamkan",
-        "owe": "berutang",
-        "paid": "membayar",
-        "pay": "membayar",
-        "received": "menerima"
-      }
+      "received_by": "Diterima oleh",
+      "recipient": {
+        "current_user": "Anda"
+      },
+      "statements": {
+        "user_pays_user": "{payer} membayar {receiver}",
+        "user_pays_you": "{user} membayar Anda",
+        "you_lent": "Anda meminjamkan",
+        "you_lent_amount": "Anda meminjamkan {amount}",
+        "you_owe": "Anda berutang",
+        "you_owe_amount": "Anda berutang {amount}",
+        "you_pay_user": "Anda membayar {user}"
+      },
+      "to": "kepada"
     },
     "expense_details": "Detail pengeluaran",
+    "group_people_list_empty": {
+      "all_added": "Semua kontak tersimpan Anda sudah ada di kelompok ini",
+      "no_contacts": "Tidak ada kontak tersimpan untuk ditampilkan",
+      "no_matches": "Tidak ada kontak tersedia yang cocok dengan pencarian Anda"
+    },
     "in_group": "Dalam kelompok",
+    "invitation": {
+      "adding": "Menambahkan…",
+      "disabled_help": "Email undangan dinonaktifkan di server ini. Anda tetap dapat menambahkan seseorang melalui email.",
+      "draft_help": "Menambahkan peserta tidak menyimpan pengeluaran. Simpan juga pengeluaran saat mengedit.",
+      "email_help": "Ke alamat email yang Anda masukkan, kami akan mengirim tautan ke SplitPro hanya jika belum terverifikasi. Ini tidak membuat mereka masuk otomatis.",
+      "expense_partial_success": "Ditambahkan ke draf pengeluaran, tetapi email undangan tidak dapat dikirim.",
+      "group_partial_success": "Ditambahkan ke kelompok, tetapi email undangan tidak dapat dikirim.",
+      "no_email_help": "Tidak ada email undangan yang akan dikirim. Pengguna yang belum mendaftar dapat masuk nanti menggunakan alamat email ini.",
+      "send_email": "Kirim email undangan"
+    },
     "no_activity": "Belum ada aktivitas",
     "not_involved": "Tidak terlibat",
     "not_set": "Belum diatur",
     "on": "pada",
     "or": "atau",
     "outstanding_balances": "Saldo tertunggak",
+    "people_list_empty": {
+      "all_added": "Semua kontak tersimpan Anda sudah ada di kelompok ini",
+      "no_contacts": "Tidak ada kontak atau kelompok tersimpan untuk ditampilkan",
+      "no_matches": "Tidak ada kontak atau kelompok tersedia yang cocok dengan pencarian Anda"
+    },
+    "people_list_load_error": "Tidak dapat memuat kontak. Silakan coba lagi.",
+    "search_expenses_placeholder": "Cari pengeluaran",
     "select_balance": "Pilih saldo",
     "select_currency": "Pilih mata uang",
     "settle_up_name": "Lunasi",
@@ -442,6 +615,7 @@
     "share_text": "Coba SplitPro. Ini adalah alternatif gratis dan sumber terbuka untuk Splitwise",
     "show_all_currencies": "Tampilkan semua mata uang",
     "today": "Hari ini",
-    "total_balance": "Total saldo"
+    "total_balance": "Total saldo",
+    "transfer": "{senderRole, select, you {Anda membayar {receiver}} other {{receiverRole, select, you {{sender} membayar Anda} other {{sender} membayar {receiver}}}}}"
   }
 }
